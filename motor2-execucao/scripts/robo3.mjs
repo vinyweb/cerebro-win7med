@@ -24,8 +24,9 @@ const M1 = path.join(RAIZ, 'motor1-diagnostico');
 const ler = (p) => fs.readFileSync(p, 'utf8');
 const lerJson = (p) => JSON.parse(ler(p));
 const gravar = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t, 'utf8'); };
-/** Python de cada sistema: "python" no Windows, "python3" no Mac Mini e no Linux (W7_PYTHON troca). */
-export const PY = process.env.W7_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+/** Python de cada sistema: o ambiente isolado .venv do Cérebro quando existe (Mac Mini, ADR-018); senão "python" no Windows e "python3" no Mac e no Linux. W7_PYTHON troca. */
+const VENV_PY = path.join(RAIZ, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+export const PY = process.env.W7_PYTHON || (fs.existsSync(VENV_PY) ? VENV_PY : process.platform === 'win32' ? 'python' : 'python3');
 const barra = (d) => (d.endsWith('/') ? d : d + '/');
 /** Configuração oficial do Cérebro no Mac Mini (ADR-018): equipe fixa, fotos e credenciais.env, fora do git. W7_CONFIG_DIR troca (testes). */
 export const CONFIG_MAC = barra(process.env.W7_CONFIG_DIR || '/Users/Shared/cerebro-config/');

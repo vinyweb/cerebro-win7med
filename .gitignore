@@ -34,3 +34,6 @@ motor2-execucao/scripts/.previa-raiz-ok
 
 # acesso ao servidor e à Cloudflare (nunca no git)
 .segredos/
+
+# ambiente Python isolado do Mac Mini (ADR-018)
+.venv/

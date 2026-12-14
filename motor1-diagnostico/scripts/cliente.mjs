@@ -19,7 +19,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { carregarMotor, carregarAtivos, carregarCss } from './gerar.mjs';
 import { montarGerador } from '../../scripts/build.mjs';
-const PY_ = process.env.W7_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const VENV_PY_ = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+const PY_ = process.env.W7_PYTHON || (fs.existsSync(VENV_PY_) ? VENV_PY_ : process.platform === 'win32' ? 'python' : 'python3');
 
 const M1 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAIZ = path.resolve(M1, '..');
