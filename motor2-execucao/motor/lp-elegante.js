@@ -146,7 +146,7 @@
         var aceso = s() < 0.14;
         pts2 += '<circle' + (aceso ? ' class="n2" style="--d:' + (0.4 + (q++) * 0.18).toFixed(2) + 's"' : '') + ' cx="' + px + '" cy="' + py + '" r="' + (aceso ? 4.5 : 2.4) + '"/>';
       }
-      return '<svg class="pontos" viewBox="0 0 750 430" aria-hidden="true">' + pts2 + '</svg>';
+      return '<svg class="malha" viewBox="0 0 750 430" aria-hidden="true">' + pts2 + '</svg>';
     }
     if (m === 'pulso') {
       var d = 'M0 90', xs = [150 + s() * 60, 560 + s() * 60, 950 + s() * 60];

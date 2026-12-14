@@ -196,11 +196,11 @@ h1 .cidade{color:var(--h-cidade)}
 /* seda (estética) */
 .seda{position:absolute;left:0;top:8%;width:200%;height:84%;max-width:none;overflow:visible}
 .seda path{fill:none;stroke:var(--h-cidade);stroke-linecap:round}
-/* pontos (serviços em geral, ADR-020) */
-.pontos{position:absolute;right:-2%;top:8%;width:min(760px,62%);height:auto;overflow:visible}
-[data-hero=editorial] .pontos{right:auto;left:50%;top:2%;width:min(1100px,96%);transform:translateX(-50%)}
-.pontos circle{fill:var(--h-cidade);opacity:.14}
-.pontos circle.n2{opacity:.7}
+/* malha (serviços em geral, ADR-020; nunca use a classe .pontos, que é a lista de diferenciais) */
+.malha{position:absolute;right:-2%;top:8%;width:min(760px,62%);height:auto;overflow:visible}
+[data-hero=editorial] .malha{right:auto;left:50%;top:2%;width:min(1100px,96%);transform:translateX(-50%)}
+.malha circle{fill:var(--h-cidade);opacity:.14}
+.malha circle.n2{opacity:.7}
 /* pulso (clínicas) */
 .pulso{position:absolute;left:0;right:0;top:58%;width:100%;height:auto;overflow:visible}
 .pulso path{fill:none;stroke:var(--h-cidade);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.6}
@@ -407,8 +407,8 @@ dialog[open]{display:flex;flex-direction:column}
   .moleculas circle.n2{animation:surge .6s var(--d,.4s) both,pulsa 3.2s ease-in-out var(--d,.4s) infinite}
   .faisca{animation:brilha 5.5s var(--d,1s) ease-in-out infinite}
   .seda{animation:desliza 46s linear infinite}
-  .pontos{animation:respira 11s ease-in-out 2.4s infinite alternate}
-  .pontos circle.n2{animation:surge .6s var(--d,.4s) both,pulsa 3.6s ease-in-out var(--d,.4s) infinite}
+  .malha{animation:respira 11s ease-in-out 2.4s infinite alternate}
+  .malha circle.n2{animation:surge .6s var(--d,.4s) both,pulsa 3.6s ease-in-out var(--d,.4s) infinite}
   .seda path:nth-child(2n){animation:onda 14s ease-in-out infinite alternate}
   .pino i{animation:surge .5s 1.5s both}
   .pino b{animation:pulso 3.4s 1.7s cubic-bezier(.2,.6,.3,1) infinite}

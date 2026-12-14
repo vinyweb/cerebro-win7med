@@ -585,9 +585,17 @@ check(faltam.length === 0 && agente.includes('7, 6, 6, 6, 6, 6, 7, 7 e 7') && X.
   const cG = E.escolherComposicao('servicos', segs.servicos, 'Loja Exemplo', null, null, null);
   const g = E.montar(dG, { modelo: tema, wa: waIco, base: dG.real.raiz + 'assets/', perfil: segs.servicos, segmento: 'servicos', composicao: cG, identidade: null, imagens: {}, marcas: null, pagina: plano.paginas[0], ficha: fG, validarReal: L.validarReal, ia: { url: IA_URL, pagina: 'servicos000001' } });
   const apres = ler(path.join(RAIZ, 'motor1-diagnostico', 'onboarding', 'apresentacao.js'));
-  check(g.html && E.conferir(g.html, { ia: true }).erros.length === 0 && /class="pontos"/.test(g.html) && segs.servicos.gatilhos.length === 0
+  check(g.html && E.conferir(g.html, { ia: true }).erros.length === 0 && /<svg class="malha"/.test(g.html) && segs.servicos.gatilhos.length === 0
     && !/paciente|consulta/i.test(JSON.stringify(segs.servicos.rotulos) + segs.servicos.cta_modelo) && /setor === 'geral' \? 'servicos' : 'clinica-medica'/.test(apres),
     'perfil de serviços em geral: fora da saúde o onboarding sai no modelo elegante com a IA, sem palavra de saúde (ADR-020) ' + (g.erros || []).join(' | '));
+}
+
+// 14/12: o desenho do perfil de serviços usou a classe .pontos, que já era a lista de diferenciais, e a lista subiu por cima do título
+{
+  const temaCss = (/<style>([\s\S]*?)<\/style>/.exec(tema) || [])[1] || '';
+  const regrasPontos = temaCss.match(/(^|[}\s,])\.pontos\{[^}]*\}/g) || [];
+  check(!regrasPontos.some((r) => /position:absolute/.test(r)) && !/<svg class="pontos"/.test(E.motivoHtml('pontos', 'x')),
+    'nenhum desenho do banner usa a classe da lista de diferenciais (.pontos): a lista fica no lugar dela');
 }
 
 console.log(`\n${total} checagens do robô 3 · ${falhas ? falhas + ' falha(s)' : 'regressão ok'}`);
