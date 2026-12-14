@@ -406,3 +406,10 @@
 - **Arquivos:** `motor2-execucao/scripts/robo3.mjs`, `teste-robo3.mjs`, `motor1-diagnostico/onboarding/onboarding.js`, `motor1-diagnostico/scripts/cliente.mjs`, `teste-regressao.mjs`, `scripts/build.mjs`, `.githooks/pre-push`, `.githooks/raiz-privada`, agente e skill do robô 3, ADR-009 (adendo), ADR-018, `AGENTS.md`, `INSTALAR.md`, `ESTADO.md`, `README.md`, docs.
 - **Para voltar:** a versão anterior está na tag `ponto/antes-mac-mini` do pacote de autoria do Viny; o código desta versão roda também fora do Mac Mini (W7_LOCAL=0 e o caminho por SSH).
 - **Estado verificado neste ponto:** `npm test`: Motor 1 ok (sem termo proibido), robô 3 com 130, API com 164 checagens; `audit.sh`: 24 ✅ e 0 ❌.
+
+## PR-040 · 14/12/2026 · Toda LP com o assistente de IA, também na criação (ADR-019)
+- **Commit:** `3684089` · **Tipo:** novo
+- **O que entrou:** o robô 3 liga o assistente de IA do start em toda página (`assistente.json` com o identificador fixo de cada página); `LpEleganteW7.conferir` com `ia: true` reprova página sem a IA; `publicar` recusa página sem ela, registra o contexto em `start-cerebro-dados/assistente/` e libera o domínio em `assistente-origens/`; o start aceita a origem do domínio registrado.
+- **Arquivos:** `motor2-execucao/motor/lp-elegante.js`, `motor2-execucao/scripts/robo3.mjs`, `publicar_pagina.py`, `teste-robo3.mjs`, `start/api/lib/assistente.php`, `start/testes/teste-api-abuso.mjs`, ADR-011 (nota), ADR-019, agente e skill do robô 3, `ESTADO.md`.
+- **Para voltar:** reverter o commit; as páginas já publicadas com a IA continuam funcionando enquanto existir a marca do domínio no servidor.
+- **Estado verificado neste ponto:** robô 3 com 133 checagens; API com 165; auditoria sem ❌.
