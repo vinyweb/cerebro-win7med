@@ -45,6 +45,14 @@ button,input,select{font:inherit;color:inherit}
 .aba[aria-current="page"]{background:var(--petroleo-leve);border-color:var(--petroleo)}
 .aba[aria-current="page"] .n{background:var(--petroleo);color:#fff}
 .aba.inicio{padding:8px 12px}
+.tut-palco{display:grid;gap:12px;margin:0 0 28px}
+.tut-palco video{width:100%;max-width:1100px;aspect-ratio:16/9;background:var(--petroleo-fundo);border-radius:16px}
+.tut-info{display:grid;gap:4px}.tut-info span{color:var(--apagado)}
+.tut-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.tut-item{display:grid;gap:10px;width:100%;text-align:left;padding:0 0 14px;border:1.5px solid rgba(0,0,0,.08);border-radius:16px;background:#fff;cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.tut-item img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.tut-item.ativo,.tut-item:hover{border-color:var(--petroleo-claro)}
+.tut-txt{display:grid;gap:4px;padding:0 14px;min-width:0}.tut-txt small{text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;opacity:.7}.tut-txt span{font-size:.92rem;opacity:.8}
 
 /* conta de quem está usando */
 .conta{position:relative;flex:none}
@@ -266,6 +274,7 @@ a.cartao:hover .ir{background:var(--petroleo-fundo)}
     <a class="aba" href="#analise" data-aba="analise"><span class="n">1</span><span class="t"><b>Análise</b><small>antes do onboarding</small></span></a>
     <a class="aba" href="#execucao" data-aba="execucao"><span class="n">2</span><span class="t"><b>Execução</b><small>depois do onboarding</small></span></a>
     <a class="aba" href="#projetos" data-aba="projetos"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="t"><b>Projetos</b><small>salvos no sistema</small></span></a>
+    <a class="aba" href="#tutoriais" data-aba="tutoriais"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></span><span class="t"><b>Tutoriais</b><small>vídeos do processo</small></span></a>
   </nav>
   <div class="conta" id="conta" hidden>
     <button type="button" id="conta-botao" aria-expanded="false" aria-haspopup="true" aria-controls="conta-menu" aria-label="Sua conta"></button>
@@ -344,6 +353,21 @@ a.cartao:hover .ir{background:var(--petroleo-fundo)}
       </div>
       <p class="aviso" id="msg-projetos" role="status" hidden></p>
       <div class="projetos" id="lista-projetos" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="vista rola" id="v-tutoriais" aria-labelledby="t-tutoriais" hidden>
+    <div class="envolve">
+      <div class="abre menor">
+        <h1 id="t-tutoriais">Tutoriais</h1>
+        <p>O processo inteiro narrado, do primeiro contato à página no ar. Comece pelo vídeo completo ou vá direto à etapa que precisa. Vídeos internos da equipe: não compartilhe fora da Win7 Med.</p>
+      </div>
+      <div class="tut-palco" id="tut-palco" hidden>
+        <video id="tut-video" controls playsinline preload="metadata"></video>
+        <div class="tut-info"><b id="tut-titulo"></b><span id="tut-desc"></span></div>
+      </div>
+      <p class="aviso" id="msg-tutoriais" role="status" hidden></p>
+      <ol class="tut-lista" id="tut-lista" aria-live="polite"></ol>
     </div>
   </section>
 
@@ -440,7 +464,7 @@ a.cartao:hover .ir{background:var(--petroleo-fundo)}
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var TITULOS = { inicio: 'Cérebro Win7 Med', analise: 'Análise · Cérebro Win7 Med', execucao: 'Execução · Cérebro Win7 Med', projetos: 'Projetos · Cérebro Win7 Med', equipe: 'Equipe · Cérebro Win7 Med' };
+  var TITULOS = { inicio: 'Cérebro Win7 Med', analise: 'Análise · Cérebro Win7 Med', execucao: 'Execução · Cérebro Win7 Med', projetos: 'Projetos · Cérebro Win7 Med', equipe: 'Equipe · Cérebro Win7 Med', tutoriais: 'Tutoriais · Cérebro Win7 Med' };
   var ETAPAS = { diagnostico: 'Diagnóstico gerado', onboarding: 'Onboarding em andamento', mapeamento: 'Mapeamento pronto' };
   var eu = null, projetos = [], listaVelha = true;
 
@@ -613,7 +637,37 @@ a.cartao:hover .ir{background:var(--petroleo-fundo)}
     document.title = TITULOS[aba];
     if (aba === 'projetos' && listaVelha) carregarProjetos();
     if (aba === 'equipe') carregarEquipe();
+    if (aba === 'tutoriais') carregarTutoriais();
   }
+  // ---------------------------------------------------------------- tutoriais (só com sessão; o arquivo passa pela API)
+  var tutoriais = null;
+  function carregarTutoriais() {
+    if (tutoriais) return;
+    var msg = $('msg-tutoriais');
+    api('GET', 'tutoriais').then(function (r) {
+      tutoriais = r.tutoriais || [];
+      if (!tutoriais.length) { msg.textContent = 'Os vídeos ainda não foram publicados.'; msg.hidden = false; return; }
+      var base = 'api/tutoriais/arquivo/';
+      $('tut-lista').innerHTML = tutoriais.map(function (t, i) {
+        return '<li><button type="button" class="tut-item" data-tut="' + i + '">' +
+          (t.poster ? '<img src="' + base + esc(t.poster) + '" alt="" loading="lazy" width="320" height="180">' : '') +
+          '<span class="tut-txt"><small>' + esc(t.etapa || '') + (t.duracao ? ' · ' + esc(t.duracao) : '') + '</small><b>' + esc(t.titulo) + '</b><span>' + esc(t.descricao || '') + '</span></span></button></li>';
+      }).join('');
+    }, function (e) { msg.textContent = 'Não carregou os tutoriais: ' + e.message; msg.hidden = false; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tut]');
+    if (!b || !tutoriais) return;
+    var t = tutoriais[+b.getAttribute('data-tut')], v = $('tut-video'), base = 'api/tutoriais/arquivo/';
+    v.innerHTML = t.legenda ? '<track kind="captions" srclang="pt-BR" label="Português" default src="' + base + esc(t.legenda) + '">' : '';
+    v.poster = t.poster ? base + t.poster : '';
+    v.src = base + t.arquivo;
+    $('tut-titulo').textContent = t.titulo; $('tut-desc').textContent = t.descricao || '';
+    $('tut-palco').hidden = false;
+    document.querySelectorAll('.tut-item').forEach(function (x) { x.classList.toggle('ativo', x === b); });
+    $('tut-palco').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    v.play().catch(function () {});
+  });
   window.addEventListener('hashchange', function () {
     if (/^#convite=/.test(location.hash)) { conferir(); return; }
     mostrar();

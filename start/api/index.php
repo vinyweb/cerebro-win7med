@@ -291,6 +291,38 @@ if ($metodo === 'GET' && $caminho === '/api/sessao') enviar(200, ['usuario' => $
 if (!$s) erro(401, 'SEM_SESSAO', 'Entre para continuar.');
 if ($metodo === 'GET' && $caminho === '/api/eu') enviar(200, usuario_da_resposta($s));
 
+// ---------------------------------------------------------------- tutoriais (14/12, pedido do Viny): só para quem entrou
+// Os vídeos ficam em start-cerebro-dados/tutoriais (fora da pasta pública) e passam por aqui, com a sessão conferida.
+if ($metodo === 'GET' && $caminho === '/api/tutoriais') {
+    $l = ler_json('tutoriais/lista.json', []);
+    enviar(200, ['tutoriais' => is_array($l['videos'] ?? null) ? $l['videos'] : [], 'versao' => (string) ($l['versao'] ?? '')]);
+}
+if ($metodo === 'GET' && preg_match('#^/api/tutoriais/arquivo/([0-9]{2}-[a-z0-9-]+\.(mp4|jpg|vtt))$#', $caminho, $mt)) {
+    $arq = caminho('tutoriais/' . $mt[1]);
+    if (!is_file($arq)) erro(404, 'TUTORIAL', 'Vídeo não encontrado.');
+    $tam = filesize($arq);
+    $tipo = ['mp4' => 'video/mp4', 'jpg' => 'image/jpeg', 'vtt' => 'text/vtt; charset=utf-8'][$mt[2]];
+    $ini = 0; $fim = $tam - 1;
+    header('Accept-Ranges: bytes');
+    header('Cache-Control: private, max-age=86400');
+    header('X-Content-Type-Options: nosniff');
+    if (preg_match('/^bytes=(\d*)-(\d*)$/', (string) ($_SERVER['HTTP_RANGE'] ?? ''), $r)) {
+        if ($r[1] === '' && $r[2] !== '') { $ini = max(0, $tam - (int) $r[2]); }
+        else { $ini = (int) $r[1]; if ($r[2] !== '') $fim = min($fim, (int) $r[2]); }
+        if ($ini > $fim || $ini >= $tam) { header('Content-Range: bytes */' . $tam); http_response_code(416); exit; }
+        http_response_code(206);
+        header('Content-Range: bytes ' . $ini . '-' . $fim . '/' . $tam);
+    }
+    header('Content-Type: ' . $tipo);
+    header('Content-Length: ' . ($fim - $ini + 1));
+    @set_time_limit(0);
+    while (ob_get_level()) ob_end_clean();
+    $h = fopen($arq, 'rb'); fseek($h, $ini); $falta = $fim - $ini + 1;
+    while ($falta > 0 && !feof($h)) { $b = fread($h, min(1048576, $falta)); echo $b; flush(); $falta -= strlen($b); }
+    fclose($h);
+    exit;
+}
+
 // trocar a própria senha: obrigatório depois da temporária, e a qualquer hora pelo menu da conta
 if ($metodo === 'POST' && $caminho === '/api/senha') {
     if (!cabe('senha:' . $s['email'], 10, 900000)) erro(429, 'LIMITE', 'Muitas tentativas. Espere 15 minutos.');

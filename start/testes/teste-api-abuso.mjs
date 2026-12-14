@@ -75,6 +75,21 @@ try {
   check(ac.status === 200 && /^w7start=[a-f0-9]{48}$/.test(ac.cookie) && ac.j.papel === 'admin', 'convite aceito: conta criada e sessão aberta');
   const cookieSessao = ac.cab.get('set-cookie') || '';
   check(/HttpOnly/i.test(cookieSessao) && /SameSite=Lax/i.test(cookieSessao), 'cookie de sessão HttpOnly e SameSite');
+  // tutoriais (14/12): só com sessão, arquivo fora da pasta pública, com pedaços (Range) para o vídeo avançar
+  {
+    const ck = ac.cookie;
+    fs.mkdirSync(path.join(inst.dados, 'tutoriais'), { recursive: true });
+    fs.writeFileSync(path.join(inst.dados, 'tutoriais', '01-teste.mp4'), Buffer.from('0123456789abcdef'));
+    fs.writeFileSync(path.join(inst.dados, 'tutoriais', 'lista.json'), JSON.stringify({ versao: '14/12/2026', videos: [{ arquivo: '01-teste.mp4', titulo: 'Teste' }] }));
+    const semS = await req('GET', 'tutoriais/arquivo/01-teste.mp4');
+    const lista = await req('GET', 'tutoriais', { cookie: ck });
+    const parte = await fetch(B + '/api/tutoriais/arquivo/01-teste.mp4', { headers: { Cookie: ck, Range: 'bytes=4-7' } });
+    const corpoParte = await parte.text();
+    const fora = await req('GET', 'tutoriais/arquivo/..%2Flista.json', { cookie: ck });
+    check(semS.status === 401 && (await req('GET', 'tutoriais')).status === 401 && lista.status === 200 && lista.j.tutoriais.length === 1
+      && parte.status === 206 && corpoParte === '4567' && parte.headers.get('content-range') === 'bytes 4-7/16' && fora.status !== 200,
+      'tutoriais: sem sessão recusa; com sessão lista e entrega o vídeo em pedaços; nome fora do padrão não passa');
+  }
   check((await req('POST', 'convite/aceitar', { corpo: { token: inst.token, nome: 'De novo', senha: 'outra-senha-longa' } })).status === 404, 'convite usado não vale de novo');
   const usuarios = fs.readFileSync(path.join(inst.dados, 'usuarios.json'), 'utf8');
   check(!usuarios.includes(senhaAdmin) && /\$2y\$/.test(usuarios), 'senha guardada só como hash');
