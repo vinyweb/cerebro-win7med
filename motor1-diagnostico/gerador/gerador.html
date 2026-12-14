@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gerador de Diagnóstico Win7 Med</title>
+<!-- Fonte Outfit, Copyright 2021 The Outfit Project Authors, SIL Open Font License 1.1 -->
+<style>
+/*{{FONTES}}*/
+/*{{CSS_GERADOR}}*/
+/*{{CSS_APRESENTACAO}}*/
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+</head>
+<body>
+<div class="faixa-marca" aria-hidden="true"><span class="a"></span><span class="v"></span><span class="g"></span><span class="b"></span></div>
+<header class="topo">
+  <img src="{{LOGO}}" alt="Win7 Med Imagem">
+  <div>
+    <h1>Gerador do Diagnóstico para Google Ads</h1>
+    <div class="sub">Motor de Diagnóstico v{{VERSAO}} · qualquer segmento · cole os dados do agente, gere o diagnóstico e apresente no onboarding</div>
+  </div>
+</header>
+
+<main class="app">
+  <div class="coluna">
+    <section class="cartao passo" aria-labelledby="t1">
+      <span class="n">1</span>
+      <div>
+        <h2 id="t1">Converse com o agente</h2>
+        <p><strong>Os dados do cliente entram na conversa com a IA, não aqui.</strong> Copie a mensagem de ativação, cole numa conversa com Claude, ChatGPT ou Gemini e responda às perguntas do agente: links, prints da busca e do Google Maps, serviços e a conversa do comercial. No fim ele entrega um bloco de dados para colar no passo 2.</p>
+        <div class="acoes">
+          <button type="button" id="copiar-ativacao">Copiar mensagem de ativação</button>
+          <a class="botao" id="link-agente" href="{{LINK_AGENTE}}" target="_blank" rel="noopener">Ver o arquivo do agente</a>
+        </div>
+        <p class="msg" id="msg-ativacao" role="status"></p>
+      </div>
+    </section>
+
+    <section class="cartao passo" aria-labelledby="t2">
+      <span class="n">2</span>
+      <div>
+        <h2 id="t2">Cole o bloco de dados</h2>
+        <p class="ajuda">Pode colar a resposta inteira do agente: o Gerador encontra o bloco sozinho.</p>
+        <label for="dados" class="ajuda" style="font-weight:400">Bloco de dados (JSON)</label>
+        <textarea id="dados" spellcheck="false" placeholder='{ "cliente": { "nome": "...", "cidade": "...", "uf": "..." }, ... }'></textarea>
+        <div class="acoes">
+          <button type="button" class="primario" id="gerar">Gerar diagnóstico</button>
+          <button type="button" id="exemplo">Carregar exemplo</button>
+          <span class="botao arquivo">Abrir arquivo .json<input type="file" id="arquivo-json" accept=".json,.txt,application/json,text/plain" aria-label="Abrir arquivo de dados"></span>
+          <button type="button" id="limpar">Limpar</button>
+        </div>
+        <p class="msg" id="msg-dados" role="status"></p>
+        <div class="salvar-sistema" id="salvar-sistema" hidden>
+          <div class="linha-salvar">
+            <label for="pasta-sistema">Pasta no sistema
+              <select id="pasta-sistema"><option value="">Sem pasta</option></select>
+            </label>
+            <button type="button" id="nova-pasta-botao">Nova pasta</button>
+            <button type="button" class="primario" id="salvar-agora" disabled>Salvar no sistema</button>
+          </div>
+          <div class="linha-salvar" id="nova-pasta-form" hidden>
+            <label for="nova-pasta-nome">Nome da pasta<input type="text" id="nova-pasta-nome" maxlength="60" placeholder="ex.: Onboardings de novembro"></label>
+            <button type="button" id="nova-pasta-criar">Criar pasta</button>
+          </div>
+        </div>
+        <p class="msg" id="msg-sistema" role="status" hidden></p>
+        <p class="msg" id="msg-modelo" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="cartao passo" aria-labelledby="t3">
+      <span class="n">3</span>
+      <div>
+        <h2 id="t3">Logo do cliente <span class="ajuda" style="font-weight:400">(opcional)</span></h2>
+        <p class="ajuda">PNG, JPG ou WEBP. Fica só neste diagnóstico.</p>
+        <div class="acoes">
+          <span class="botao arquivo">Escolher logo<input type="file" id="logo-cliente" accept="image/png,image/jpeg,image/webp" aria-label="Escolher logo do cliente"></span>
+          <button type="button" id="remover-logo" hidden>Remover</button>
+        </div>
+        <div class="miniatura" id="mini-logo" hidden><img alt="Logo do cliente escolhida"><span></span></div>
+      </div>
+    </section>
+
+    <section class="cartao passo" aria-labelledby="t4">
+      <span class="n">4</span>
+      <div>
+        <h2 id="t4">Depois da reunião: robô 3</h2>
+        <p>Copie o comando inicial e cole numa conversa nova do Claude Code. O robô 3 é ativado e pede o endereço da pasta do cliente (diagnóstico, mapeamento da reunião, transcrição e logo).</p>
+        <div class="acoes">
+          <button type="button" id="copiar-robo3">Copiar comando inicial do robô 3</button>
+          <a class="botao so-fora" href="{{LINK_ROBO3}}" target="_blank" rel="noopener">Página do robô 3</a>
+        </div>
+        <p class="msg" id="msg-robo3" role="status"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="coluna">
+    <section class="cartao" aria-labelledby="t-res" id="painel-res">
+      <h2 id="t-res" class="sr" style="position:absolute;left:-9999px">Resultado</h2>
+      <div class="vazio" id="res-vazio"><strong>O diagnóstico aparece aqui</strong><span>Cole o bloco de dados do agente e clique em Gerar diagnóstico, ou carregue o exemplo para ver como fica.</span></div>
+      <div id="res-cheio" hidden>
+        <div class="barra-res">
+          <div class="placar-mini"><span class="v" id="res-placar">0</span><span class="d">de 100</span><span class="c" id="res-classe"></span></div>
+          <span id="res-cliente" style="font-weight:700"></span>
+          <div class="acoes">
+            <button type="button" class="primario" id="apresentar">Apresentar no onboarding</button>
+            <button type="button" id="baixar">Baixar diagnóstico (HTML)</button>
+            <button type="button" id="baixar-json">Baixar dados (JSON)</button>
+            <button type="button" id="nova-aba">Abrir em nova aba</button>
+            <button type="button" id="imprimir">Imprimir ou salvar PDF</button>
+          </div>
+        </div>
+        <div class="listas">
+          <ul class="lista-val erros" id="res-erros"></ul>
+          <ul class="lista-val avisos" id="res-avisos"></ul>
+          <ul class="lista-val oks" id="res-oks"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="cartao" aria-labelledby="t-prev">
+      <div class="previa-cab">
+        <h2 id="t-prev">Prévia do diagnóstico</h2>
+        <div class="alterna" role="group" aria-label="Largura da prévia">
+          <button type="button" id="ver-pc" aria-pressed="true">Computador</button>
+          <button type="button" id="ver-cel" aria-pressed="false">Celular</button>
+        </div>
+      </div>
+      <div class="moldura"><iframe id="previa" title="Prévia do diagnóstico"></iframe></div>
+    </section>
+  </div>
+</main>
+<p class="rodape">Motor de Diagnóstico Win7 Med v{{VERSAO}}. Tudo roda neste navegador: nenhum dado do cliente sai do seu computador. · <a href="{{LINK_REPO}}" target="_blank" rel="noopener">Repositório do agente</a></p>
+
+<script>/*{{MOTOR}}*/</script>
+<script>/*{{LP_MODELO}}*/</script>
+<script>/*{{LP_ELEGANTE}}*/</script>
+<script>/*{{ONBOARDING}}*/</script>
+<script>/*{{APRESENTACAO}}*/</script>
+<script>/*{{DADOS}}*/</script>
+<script>/*{{GERADOR_JS}}*/</script>
+</body>
+</html>

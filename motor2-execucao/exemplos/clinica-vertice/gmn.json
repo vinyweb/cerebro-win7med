@@ -1,0 +1,32 @@
+{
+  "schema": "w7-gmn",
+  "versao": 1,
+  "categoria_principal": "Centro de diagnóstico por imagem",
+  "categorias_secundarias": ["Clínica de ressonância magnética", "Serviço de tomografia computadorizada"],
+  "descricao": "A Clínica Vértice Imagem faz exames de ressonância magnética e tomografia em Rio Verde, há 12 anos. A ressonância é de 1,5 Tesla e o tomógrafo tem 64 canais. O laudo sai em até 48 horas e o resultado fica disponível online, pelo celular. Atendemos de segunda a sexta e aos sábados pela manhã, com estacionamento próprio e parcelamento em até 10 vezes sem juros. Recebemos quem vem de Rio Verde e da região, como Santa Helena de Goiás, Montividiu e Jataí. Aceitamos os convênios Plano Vale Saúde, Assistência Rio, Saúde Cerrado e Prev Goiás. Agende pelo WhatsApp.",
+  "servicos": [
+    { "nome": "Ressonância magnética", "descricao": "Ressonância magnética de 1,5 Tesla para exames de joelho, ombro e coluna. Laudo em até 48 horas e resultado online, pelo celular. Agendamento pelo WhatsApp." },
+    { "nome": "Tomografia", "descricao": "Tomografia computadorizada com tomógrafo de 64 canais. Laudo em até 48 horas, resultado online e parcelamento em até 10 vezes sem juros." }
+  ],
+  "fotos": [
+    { "tipo": "Fachada", "quantidade": 3, "orientacao": "De dia, de frente e de longe, mostrando a placa e a entrada, para quem chega reconhecer o lugar." },
+    { "tipo": "Recepção", "quantidade": 2, "orientacao": "Ambiente limpo e iluminado, sem pessoas identificáveis." },
+    { "tipo": "Sala de ressonância", "quantidade": 3, "orientacao": "O equipamento inteiro, com a luz da sala acesa, sem paciente." },
+    { "tipo": "Tomógrafo", "quantidade": 2, "orientacao": "O equipamento de frente e de lado, sem paciente." },
+    { "tipo": "Equipe", "quantidade": 2, "orientacao": "Só com autorização de imagem assinada de cada pessoa." },
+    { "tipo": "Estacionamento", "quantidade": 1, "orientacao": "Mostrando as vagas e a entrada da clínica." }
+  ],
+  "publicacoes": [
+    { "titulo": "Ressonância de 1,5 Tesla", "texto": "Precisa fazer uma ressonância magnética em Rio Verde? Na Clínica Vértice Imagem a ressonância é de 1,5 Tesla, para exames de joelho, ombro e coluna. O laudo sai em até 48 horas e você vê o resultado online, pelo celular. Agende pelo WhatsApp.", "botao": "Reservar" },
+    { "titulo": "Tomografia com 64 canais", "texto": "A Clínica Vértice Imagem faz tomografia computadorizada com tomógrafo de 64 canais, aqui em Rio Verde. Laudo em até 48 horas e resultado online. Fale com a nossa equipe e agende o seu horário.", "botao": "Reservar" },
+    { "titulo": "Sábado pela manhã", "texto": "Trabalha durante a semana? A Clínica Vértice Imagem atende aos sábados pela manhã, das 7h às 12h. Temos estacionamento próprio e parcelamento em até 10 vezes sem juros. Agende pelo WhatsApp.", "botao": "Saiba mais" },
+    { "titulo": "Convênios", "texto": "Aceitamos os convênios Plano Vale Saúde, Assistência Rio, Saúde Cerrado e Prev Goiás. Recebemos quem vem de Rio Verde, Santa Helena de Goiás, Montividiu e Jataí. Tire suas dúvidas com a nossa equipe.", "botao": "Ligar agora" }
+  ],
+  "pedido_avaliacao": "Olá! Obrigado por escolher a Clínica Vértice Imagem. A sua opinião ajuda outras pessoas da região a nos encontrar. Se puder, deixe a sua avaliação no Google por este link: {link}",
+  "respostas": {
+    "positiva": "Muito obrigado pela avaliação! Ficamos felizes com o seu retorno. A equipe da Clínica Vértice Imagem está sempre à disposição.",
+    "neutra": "Obrigado por deixar a sua opinião. Queremos entender o que podemos melhorar. Se quiser, fale com a nossa equipe pelo WhatsApp da clínica.",
+    "negativa": "Sentimos muito pela experiência relatada. Levamos cada comentário a sério e queremos entender o que aconteceu. Por favor, entre em contato com a nossa equipe pelo WhatsApp ou pelo telefone da clínica, para conversarmos em particular."
+  },
+  "atributos": ["Estacionamento no local", "Aceita cartão de crédito", "Aceita cartão de débito", "Aceita Pix"]
+}

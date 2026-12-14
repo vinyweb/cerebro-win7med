@@ -1,0 +1,73 @@
+/* Roteiros de vídeo do robô 3 (ADR-016) · 16:9 paisagem, no estilo do guia de gravação da Win7 Med:
+   fundo claro, títulos pretos pesados, petróleo, as quatro cores do 7 e a fonte Outfit. Vira PDF de 960x540 pt (Chromium). */
+:root {
+  --fundo: #f6f6f4; --tinta: #0d0f10; --texto: #4a5560; --apagado: #7b8792; --linha: #dfe3e3; --petroleo: #0f5a7a; --petroleo-escuro: #0a3d55;
+  --amarelo: #f2b51f; --vermelho: #e23b3b; --verde: #27a548; --azul: #2f7cc1; --cartao: #ffffff;
+  color-scheme: light;
+}
+@page { size: 960pt 540pt; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body.roteiros { font-family: "Outfit", "Segoe UI", Arial, sans-serif; color: var(--tinta); background: var(--fundo); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { position: relative; width: 960pt; height: 540pt; overflow: hidden; background: var(--fundo); break-after: page; page-break-after: always; }
+.slide:last-child { break-after: auto; page-break-after: auto; }
+
+/* topo e rodapé */
+.topo { position: absolute; top: 22pt; left: 48pt; right: 48pt; height: 34pt; display: flex; align-items: center; justify-content: space-between; }
+.topo .logo { height: 30pt; width: auto; }
+.logo-txt { font-weight: 700; font-size: 16pt; color: var(--petroleo); }
+.rotulo { display: inline-flex; align-items: center; gap: 8pt; font-size: 9.5pt; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--petroleo); }
+.rotulo i { width: 16pt; height: 16pt; border-radius: 4pt; background: #e3edf1; display: inline-block; position: relative; }
+.rotulo i::after { content: ""; position: absolute; inset: 5pt; border-radius: 2pt; background: var(--petroleo); }
+.linha { position: absolute; top: 62pt; left: 48pt; right: 48pt; height: 1px; background: var(--linha); }
+.linha span { position: absolute; left: 0; top: -1px; width: 64pt; height: 2px; background: var(--petroleo); }
+.rodape { position: absolute; left: 48pt; right: 48pt; bottom: 0; height: 46pt; border-top: 1px solid var(--linha); display: flex; align-items: center; justify-content: space-between; font-size: 8.5pt; color: var(--apagado); }
+.rodape b { color: var(--tinta); }
+.rodape .num { font-weight: 700; color: var(--petroleo); display: inline-flex; align-items: center; gap: 6pt; }
+.rodape .num::before { content: ""; width: 9pt; height: 9pt; background: linear-gradient(135deg, var(--amarelo) 0 30%, var(--vermelho) 30% 55%, var(--verde) 55% 78%, var(--azul) 78%); clip-path: polygon(0 0, 100% 0, 45% 100%, 25% 100%, 60% 30%, 0 30%); }
+
+/* título do slide */
+.slide h2 { position: absolute; top: 80pt; left: 48pt; right: 48pt; font-size: 26pt; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; color: var(--tinta); }
+.slide h2 small { display: block; margin-top: 4pt; font-size: 11pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--petroleo); }
+.eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--petroleo); margin-bottom: 8pt; }
+.cartao { background: var(--cartao); border-radius: 14pt; box-shadow: 0 6pt 18pt rgba(13, 30, 40, .08); border-top: 4pt solid var(--petroleo); padding: 16pt 18pt; }
+
+/* capa */
+.capa { display: grid; grid-template-columns: 64% 36%; }
+.capa-esq { padding: 44pt 40pt 0 56pt; position: relative; }
+.capa-esq .logo { height: 40pt; width: auto; }
+.capa .sobre { margin-top: 40pt; font-size: 10pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--petroleo); }
+.capa h1 { margin-top: 10pt; font-size: 40pt; line-height: 1.04; font-weight: 700; letter-spacing: -.02em; color: var(--tinta); }
+.capa h1 span { color: var(--petroleo); }
+.capa .traco { width: 52pt; height: 3pt; background: var(--amarelo); border-radius: 2pt; margin: 18pt 0 14pt; }
+.capa .lead { font-size: 12.5pt; line-height: 1.5; color: var(--texto); max-width: 440pt; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8pt; margin-top: 18pt; max-width: 470pt; }
+.chips li { background: #fff; border: 1px solid var(--linha); border-radius: 20pt; padding: 5pt 12pt; font-size: 9.5pt; font-weight: 700; color: var(--petroleo-escuro); }
+.edicao { position: absolute; left: 56pt; bottom: 30pt; font-size: 8.5pt; color: var(--apagado); }
+.capa-dir { background: linear-gradient(160deg, var(--petroleo) 0%, var(--petroleo-escuro) 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.capa-dir svg { width: 86%; height: auto; }
+
+/* página: visão geral */
+.dupla { position: absolute; top: 150pt; left: 48pt; right: 48pt; bottom: 62pt; display: grid; grid-template-columns: 40% 1fr; gap: 28pt; }
+.itens { list-style: none; display: flex; flex-direction: column; gap: 18pt; }
+.itens li { display: flex; gap: 12pt; align-items: flex-start; }
+.itens li > span { flex: none; width: 24pt; height: 24pt; border-radius: 6pt; background: var(--petroleo); color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.itens b { display: block; font-size: 13pt; color: var(--petroleo-escuro); margin-bottom: 3pt; }
+.itens p { font-size: 10.5pt; line-height: 1.45; color: var(--texto); }
+.tempo { display: flex; flex-direction: column; gap: 12pt; align-self: start; }
+.faixa-top { display: flex; justify-content: space-between; font-size: 10pt; }
+.faixa-top span { color: var(--apagado); font-weight: 700; }
+.barra { height: 8pt; border-radius: 4pt; background: #edf1f2; margin: 4pt 0 3pt; overflow: hidden; }
+.barra i { display: block; height: 100%; border-radius: 4pt; }
+.inicio { font-size: 9pt; color: var(--apagado); font-style: italic; }
+
+/* cena */
+.cena-grade { position: absolute; top: 150pt; left: 48pt; right: 48pt; bottom: 62pt; display: grid; grid-template-columns: 1fr 250pt; gap: 22pt; }
+.fala { display: flex; flex-direction: column; gap: 10pt; overflow: hidden; }
+.trecho .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--petroleo); background: #e9f1f4; border-radius: 4pt; padding: 2pt 7pt; margin-bottom: 4pt; }
+.trecho p { font-size: 15.5pt; line-height: 1.38; color: var(--tinta); }
+.lado { display: flex; flex-direction: column; gap: 12pt; }
+.cartao.mini { border-top-width: 3pt; padding: 12pt 14pt; }
+.cartao.mini p { font-size: 10pt; line-height: 1.45; color: var(--texto); }
+.cartao.mini p + p { margin-top: 6pt; }
+.cartao.dica { border-top-color: var(--amarelo); }
+.conta { font-size: 8.5pt; color: var(--apagado); margin-top: auto; }

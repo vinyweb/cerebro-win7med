@@ -1,0 +1,13 @@
+{
+  "_leia": "Modelo da configuração dos avisos do robô 3 (ADR-016). A real fica em .segredos/equipe-avisos.json, fora do git. Números com DDI e DDD, só dígitos. Os daqui são fictícios. Campo opcional \"foto\" em cada pessoa: caminho da imagem (png, jpg ou webp) a partir da pasta da configuração, por exemplo \"equipe/nome.png\" em .segredos; só a própria pessoa recebe a foto, logo antes da primeira mensagem dela. Lista opcional \"resumo\": quem recebe, por último, o resumo de quem foi informado e do que foi enviado.",
+  "numero_de_origem": "alice",
+  "pedido_por": "Viny",
+  "pessoas": {
+    "campanha": { "nome": "Pessoa da campanha", "numero": "5561900000001" },
+    "gmn": { "nome": "Pessoa do Google Meu Negócio", "numero": "5561900000002" },
+    "projeto": [
+      { "nome": "Pessoa do projeto A", "numero": "5561900000003" },
+      { "nome": "Pessoa do projeto B", "numero": "5561900000004" }
+    ]
+  }
+}

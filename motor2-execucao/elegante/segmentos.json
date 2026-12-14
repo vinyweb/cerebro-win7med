@@ -1,0 +1,509 @@
+{
+  "schema": "w7-segmentos",
+  "versao": 2,
+  "nota": "Perfis de segmento do modelo elegante. Regra do Viny (24/11/2026): cada segmento tem layout próprio; o robô nunca usa a mesma página para todos. O perfil decide a composição (banner, depoimentos, logos, localização), a fonte, o tom, o motion graphic e o tratamento das fotos. As cores vêm da logo e da identidade do cliente. A primeira opção de cada lista é a composição principal do segmento, única entre os segmentos; as outras servem para o cliente seguinte do mesmo segmento não sair igual ao anterior. Segmento sem perfil completo: o robô para e a IA cria o perfil novo (agente do robô 3, seção 5b). A ordem das seções é fixa: banner, depoimentos, logos, localização; seção fora do padrão só com pedido. Sem dado de cliente aqui (repositório público).",
+  "composicoes": {
+    "hero": {
+      "dividido": "texto à esquerda, vídeo à direita, diferenciais numa faixa na base",
+      "editorial": "título centralizado, vídeo largo logo abaixo, diferenciais em três colunas",
+      "painel": "texto num painel de cor sólida, foto ocupando a metade direita, vídeo flutuando sobre a emenda"
+    },
+    "depoimentos": {
+      "escada": "texto à esquerda, três vídeos em escada à direita",
+      "palco": "título centralizado, três vídeos lado a lado com o do meio maior",
+      "leque": "três vídeos sobrepostos em leque à esquerda, texto à direita"
+    },
+    "logos": {
+      "fios": "logos em colunas entre dois fios finos (até 6 logos)",
+      "cartoes": "cada logo num cartão",
+      "faixa": "faixa contínua rolando devagar"
+    },
+    "local": {
+      "foto": "endereço sobre foto do segmento em paralaxe",
+      "mapa": "endereço com o mapa de curvas de nível e o pino da clínica"
+    }
+  },
+  "perfis": {
+    "automotivo": {
+      "nome": "Automotivo (lanternagem, pintura, estética e mecânica)",
+      "gatilhos": [
+        "lanternagem",
+        "funilaria",
+        "pintura automotiva",
+        "oficina",
+        "mecanica automotiva",
+        "automotiv",
+        "carro",
+        "veiculo",
+        "para choque",
+        "martelinho",
+        "polimento",
+        "byd"
+      ],
+      "tom": "escuro",
+      "hero_fundo": "escuro",
+      "composicao": {
+        "hero": [
+          "dividido",
+          "painel"
+        ],
+        "depoimentos": [
+          "escada",
+          "leque"
+        ],
+        "logos": [
+          "fios",
+          "faixa"
+        ],
+        "local": [
+          "foto",
+          "mapa"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Outfit:wght@300..700&display=swap",
+        "titulo": "\"Archivo\",\"Arial Narrow\",Arial,sans-serif",
+        "largura": "112%",
+        "peso": 560,
+        "caixa": "uppercase",
+        "espaco": ".03em",
+        "texto": "\"Outfit\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "rastro",
+      "motivo_descricao": "rastros de luz de farol cruzando o banner e a linha da carroceria se desenhando, com um brilho correndo nela",
+      "tratamento_imagem": "noturno",
+      "temas_imagem": {
+        "banner": [
+          "rastro de luz vermelha no escuro",
+          "carro escuro em estúdio"
+        ],
+        "local": [
+          "rastros de faróis na estrada à noite"
+        ],
+        "faixa": [
+          "carro elétrico carregando"
+        ]
+      },
+      "servicos": [
+        {
+          "nome": "Lanternagem e funilaria",
+          "palavras": [
+            "lanternagem",
+            "funilaria"
+          ],
+          "imagem": "lanternagem",
+          "texto_whatsapp": "Olá, quero um orçamento de lanternagem."
+        },
+        {
+          "nome": "Pintura de para-choque",
+          "palavras": [
+            "para choque",
+            "para-choque"
+          ],
+          "imagem": "pintura",
+          "texto_whatsapp": "Olá, quero um orçamento de pintura de para-choque."
+        },
+        {
+          "nome": "Retoque de pintura",
+          "palavras": [
+            "retoque"
+          ],
+          "imagem": "retoque",
+          "texto_whatsapp": "Olá, quero um orçamento de retoque de pintura."
+        },
+        {
+          "nome": "Mecânica",
+          "palavras": [
+            "mecanica"
+          ],
+          "imagem": "mecanica",
+          "texto_whatsapp": "Olá, quero um orçamento de mecânica."
+        }
+      ],
+      "faixa": {
+        "titulo": [
+          "especialista"
+        ],
+        "apoio": [
+          "frota",
+          "locadora",
+          "empresa"
+        ]
+      },
+      "rotulos": {
+        "servicos": "O que fazemos",
+        "depoimentos": "Depoimentos de clientes",
+        "logos": "Marcas que atendemos",
+        "local": "Onde estamos"
+      },
+      "cta_modelo": "Pedir orçamento"
+    },
+    "saude-imagem": {
+      "nome": "Saúde: exames de imagem (ressonância, tomografia, ultrassom, raio-x)",
+      "gatilhos": [
+        "ressonancia",
+        "tomografia",
+        "ultrassom",
+        "ultrassonografia",
+        "radiologia",
+        "mamografia",
+        "densitometria",
+        "raio x",
+        "exame de imagem"
+      ],
+      "tom": "claro",
+      "hero_fundo": "escuro",
+      "composicao": {
+        "hero": [
+          "dividido",
+          "editorial"
+        ],
+        "depoimentos": [
+          "palco",
+          "escada"
+        ],
+        "logos": [
+          "faixa",
+          "cartoes"
+        ],
+        "local": [
+          "mapa"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Outfit:wght@300..700&display=swap",
+        "titulo": "\"Newsreader\",Georgia,\"Times New Roman\",serif",
+        "largura": "100%",
+        "peso": 440,
+        "caixa": "none",
+        "espaco": "-.02em",
+        "texto": "\"Outfit\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "mapa",
+      "motivo_descricao": "curvas de nível únicas por clínica, que se desenham na abertura, com uma luz correndo na linha da cidade",
+      "tratamento_imagem": "claro",
+      "temas_imagem": {
+        "banner": [],
+        "local": []
+      },
+      "servicos": [],
+      "faixa": {
+        "titulo": [
+          "laudo",
+          "resultado"
+        ],
+        "apoio": [
+          "convenio",
+          "parcel"
+        ]
+      },
+      "rotulos": {
+        "servicos": "Exames",
+        "depoimentos": "Depoimentos de pacientes",
+        "logos": "Convênios aceitos",
+        "local": "Localização"
+      },
+      "cta_modelo": "Agendar exame"
+    },
+    "laboratorio": {
+      "nome": "Saúde: laboratório de análises clínicas e toxicológico",
+      "gatilhos": [
+        "laboratorio",
+        "analises clinicas",
+        "exame de sangue",
+        "hemograma",
+        "check up",
+        "toxicologico",
+        "coleta"
+      ],
+      "tom": "claro",
+      "hero_fundo": "claro",
+      "composicao": {
+        "hero": [
+          "editorial",
+          "dividido"
+        ],
+        "depoimentos": [
+          "palco",
+          "leque"
+        ],
+        "logos": [
+          "cartoes",
+          "faixa"
+        ],
+        "local": [
+          "foto",
+          "mapa"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..600&display=swap",
+        "titulo": "\"IBM Plex Sans\",\"Segoe UI\",Roboto,sans-serif",
+        "largura": "100%",
+        "peso": 500,
+        "caixa": "none",
+        "espaco": "-.025em",
+        "texto": "\"IBM Plex Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "moleculas",
+      "motivo_descricao": "uma estrutura de moléculas que se liga ponto a ponto e respira devagar",
+      "tratamento_imagem": "claro",
+      "temas_imagem": {
+        "banner": [
+          "laboratório claro com tubos de ensaio"
+        ],
+        "local": [
+          "bancada de laboratório clara"
+        ]
+      },
+      "servicos": [],
+      "faixa": {
+        "titulo": [
+          "resultado",
+          "laudo"
+        ],
+        "apoio": [
+          "convenio",
+          "domicilio"
+        ]
+      },
+      "rotulos": {
+        "servicos": "Exames",
+        "depoimentos": "Depoimentos de pacientes",
+        "logos": "Convênios aceitos",
+        "local": "Localização"
+      },
+      "cta_modelo": "Agendar exame"
+    },
+    "odontologia": {
+      "nome": "Odontologia (implante, lentes, ortodontia, urgência)",
+      "gatilhos": [
+        "dentista",
+        "odonto",
+        "implante dentario",
+        "lente de contato dental",
+        "lentes de resina",
+        "ortodontia",
+        "aparelho",
+        "clareamento",
+        "canal",
+        "protese"
+      ],
+      "tom": "claro",
+      "hero_fundo": "claro",
+      "composicao": {
+        "hero": [
+          "painel",
+          "editorial"
+        ],
+        "depoimentos": [
+          "leque",
+          "palco"
+        ],
+        "logos": [
+          "cartoes",
+          "faixa"
+        ],
+        "local": [
+          "foto",
+          "mapa"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=Urbanist:wght@300..700&display=swap",
+        "titulo": "\"Urbanist\",\"Segoe UI\",Roboto,sans-serif",
+        "largura": "100%",
+        "peso": 600,
+        "caixa": "none",
+        "espaco": "-.03em",
+        "texto": "\"Urbanist\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "brilho",
+      "motivo_descricao": "o arco de um sorriso se desenhando e brilhos que acendem e apagam",
+      "tratamento_imagem": "claro",
+      "temas_imagem": {
+        "banner": [
+          "consultório odontológico claro e moderno",
+          "sorriso de perto"
+        ],
+        "local": [
+          "recepção clara de clínica"
+        ]
+      },
+      "servicos": [],
+      "faixa": {
+        "titulo": [
+          "especialista",
+          "implante"
+        ],
+        "apoio": [
+          "parcel",
+          "urgencia"
+        ]
+      },
+      "rotulos": {
+        "servicos": "Tratamentos",
+        "depoimentos": "Depoimentos de pacientes",
+        "logos": "Convênios aceitos",
+        "local": "Onde estamos"
+      },
+      "cta_modelo": "Agendar avaliação"
+    },
+    "estetica": {
+      "nome": "Estética, spa e dermatologia",
+      "gatilhos": [
+        "estetica",
+        "spa",
+        "dermatolog",
+        "harmonizacao",
+        "botox",
+        "skincare",
+        "limpeza de pele",
+        "depilacao",
+        "massagem",
+        "ozonio"
+      ],
+      "tom": "claro",
+      "hero_fundo": "claro",
+      "composicao": {
+        "hero": [
+          "editorial",
+          "painel"
+        ],
+        "depoimentos": [
+          "leque",
+          "escada"
+        ],
+        "logos": [
+          "faixa",
+          "cartoes"
+        ],
+        "local": [
+          "foto",
+          "mapa"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=Cormorant:wght@400..600&family=Outfit:wght@300..600&display=swap",
+        "titulo": "\"Cormorant\",Georgia,\"Times New Roman\",serif",
+        "largura": "100%",
+        "peso": 500,
+        "caixa": "none",
+        "espaco": "-.01em",
+        "texto": "\"Outfit\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "seda",
+      "motivo_descricao": "fios de seda ondulando devagar atrás do título",
+      "tratamento_imagem": "claro",
+      "temas_imagem": {
+        "banner": [
+          "tratamento facial em spa claro",
+          "pele e skincare"
+        ],
+        "local": [
+          "ambiente de spa com plantas"
+        ]
+      },
+      "servicos": [],
+      "faixa": {
+        "titulo": [
+          "especialista"
+        ],
+        "apoio": [
+          "parcel"
+        ]
+      },
+      "rotulos": {
+        "servicos": "Tratamentos",
+        "depoimentos": "Depoimentos de clientes",
+        "logos": "Parceiros",
+        "local": "Onde estamos"
+      },
+      "cta_modelo": "Agendar avaliação"
+    },
+    "clinica-medica": {
+      "nome": "Saúde: consultórios e clínicas de especialidade (gineco, procto, otorrino, audiologia, oftalmo, pediatria)",
+      "gatilhos": [
+        "ginecolog",
+        "proctolog",
+        "otorrino",
+        "audiolog",
+        "aparelho auditivo",
+        "oftalmolog",
+        "pediatr",
+        "cardiolog",
+        "consulta",
+        "consultorio",
+        "medico",
+        "medica"
+      ],
+      "tom": "claro",
+      "hero_fundo": "escuro",
+      "composicao": {
+        "hero": [
+          "editorial",
+          "dividido"
+        ],
+        "depoimentos": [
+          "escada",
+          "leque"
+        ],
+        "logos": [
+          "faixa",
+          "cartoes"
+        ],
+        "local": [
+          "mapa",
+          "foto"
+        ]
+      },
+      "fontes": {
+        "link": "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap",
+        "titulo": "\"Albert Sans\",\"Segoe UI\",Roboto,sans-serif",
+        "largura": "100%",
+        "peso": 600,
+        "caixa": "none",
+        "espaco": "-.025em",
+        "texto": "\"Albert Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      "motivo": "pulso",
+      "motivo_descricao": "o traço de um batimento atravessando o banner, com um ponto de luz correndo nele",
+      "tratamento_imagem": "claro",
+      "temas_imagem": {
+        "banner": [],
+        "local": [
+          "consultório médico claro"
+        ]
+      },
+      "servicos": [],
+      "faixa": {
+        "titulo": [
+          "especialista"
+        ],
+        "apoio": [
+          "convenio",
+          "parcel"
+        ]
+      },
+      "rotulos": {
+        "servicos": "Atendimentos",
+        "depoimentos": "Depoimentos de pacientes",
+        "logos": "Convênios aceitos",
+        "local": "Localização"
+      },
+      "cta_modelo": "Agendar consulta"
+    },
+    "gastronomia": {
+      "nome": "Gastronomia e eventos (rascunho)",
+      "gatilhos": [
+        "buffet",
+        "restaurante",
+        "gastronomia",
+        "chef",
+        "eventos",
+        "delivery de comida"
+      ],
+      "rascunho": true
+    }
+  }
+}
