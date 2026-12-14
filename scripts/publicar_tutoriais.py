@@ -54,6 +54,8 @@ def main():
         tam = (pasta / n).stat().st_size
         if remotos.get(n) == tam:
             continue
+        if n in remotos:  # a conta tem pouco espaço: apaga a versão antiga antes (evita a falha "You must specify at least one file")
+            cpanel.api2("Fileman", "fileop", op="unlink", sourcefiles=f"{cpanel.HOME}/{destino}/{n}")
         ok, erros = enviar_grande(pasta / n, destino)
         if not ok:
             sys.exit(f"Falha ao enviar {n}: {erros}")
