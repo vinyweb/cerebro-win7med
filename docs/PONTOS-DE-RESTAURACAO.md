@@ -420,3 +420,9 @@
 - **Arquivos:** `segmentos.json`, `tema.html`, `lp-elegante.js`, `apresentacao.js`, `teste-robo3.mjs`, ADR-020, `ESTADO.md`.
 - **Para voltar:** reverter o commit (o onboarding volta a cair no modelo antigo fora da saúde).
 - **Estado verificado neste ponto:** `npm test` (robô 1 ok, robô 3 com 134, API com 165), `audit.sh` sem ❌, `qa_start.py` ok (fluxo completo no navegador em computador, tablet e celular).
+
+## PR-042 · 14/12/2026 · Aba Tutoriais no start
+- **Commit:** `7edea12` · **Tipo:** novo
+- **O que entrou:** aba Tutoriais (lista com poster, player com legenda); API `GET /api/tutoriais` e `/api/tutoriais/arquivo/<nome>` depois da trava de sessão, com pedaços (Range); vídeos em `start-cerebro-dados/tutoriais` (fora da pasta pública), enviados por `scripts/publicar_tutoriais.py` (FTP, só o que mudou).
+- **Para voltar:** reverter o commit; os arquivos no servidor ficam inertes.
+- **Estado verificado neste ponto:** API com 166 checagens; `qa_start.py` ok; aba cabe em 375 px.
