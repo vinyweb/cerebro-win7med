@@ -46,7 +46,7 @@ export async function carregar() {
   return { M: globalThis.MotorDiagnostico, O: globalThis.OnboardingW7, L: globalThis.LpModeloW7, X: globalThis.ExecucaoW7, E: globalThis.LpEleganteW7, Q: globalThis.EquipeW7 };
 }
 
-const IGNORAR = /^(\.em-uso|ficha|ficha-rascunho|plano|integracoes|previa|identidade|composicao|gmn|googlex|avisos|avisos-enviados)\.json$/i;
+const IGNORAR = /^(\.em-uso|assistente|ficha|ficha-rascunho|plano|integracoes|previa|identidade|composicao|gmn|googlex|avisos|avisos-enviados)\.json$/i;
 const DOCUMENTO = /\.(pdf|docx|txt|md|html?)$/i;
 
 /** Texto de PDF, DOCX, HTML, TXT ou MD (ler_transcricao.py; HTML e texto puro direto aqui). */
@@ -189,6 +189,17 @@ async function etapaFicha(inv, X) {
 }
 
 /** Escolhe segmento e composição, prepara as mídias da IA e monta as páginas no modelo elegante (ADR-010). */
+/** Assistente de IA das páginas (ADR-012/019): o mesmo do start, texto e voz pelo Gemini. Toda LP sai com ele. */
+export const IA_URL = 'https://start.win7.ai/api/assistente';
+/** Identificador fixo do assistente de cada página do cliente (guardado em assistente.json na pasta do cliente). */
+export function registroAssistente(pasta) {
+  const arq = path.join(pasta, 'assistente.json');
+  const reg = fs.existsSync(arq) ? lerJson(arq) : {};
+  if (!/^[a-z0-9]{16}$/.test(reg.base || '')) reg.base = Array.from(crypto.randomBytes(16), (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
+  reg.paginas = reg.paginas || {};
+  const id = (slug) => reg.base + (slug ? crypto.createHash('sha256').update(slug).digest('hex').slice(0, 6) : '');
+  return { arq, reg, id };
+}
 export function paginasElegantes(inv, f, plano, X, L, E, midia, ig, assets, wa) {
   const perfis = lerJson(path.join(M2, 'elegante', 'segmentos.json')).perfis;
   const seg = E.escolherSegmento(f, plano, perfis);
@@ -208,14 +219,17 @@ export function paginasElegantes(inv, f, plano, X, L, E, midia, ig, assets, wa) 
   decisoes.add('identidade: ' + (el.identidade ? 'lida da pasta (identidade.json' + (el.identidade.acabamento ? ', acabamento ' + el.identidade.acabamento : '') + ')' : 'só as cores da logo (sem identidade.json)'));
   decisoes.add('fotos do banco: ' + (Object.keys(el.imagens).join(', ') || 'nenhuma (só o motion graphic)'));
   if (el.marcas) decisoes.add('logos de marcas: ' + el.marcas.itens.map((m) => m.nome).join(', ') + (el.marcas.fora.length ? ' · fora: ' + el.marcas.fora.map((x) => x.nome).join(', ') : ''));
+  const RA = registroAssistente(inv.pasta), iaPaginas = {};
   plano.paginas.forEach((p) => {
     const d = X.dadosPagina(f, plano, p, midia, ig);
+    const idIa = RA.id(p.slug || '');
     const res = E.montar(d, { modelo: tema, wa, base: d.real.raiz + 'assets/', perfil: seg.perfil, segmento: seg.chave, composicao: comp, identidade: el.identidade, imagens: el.imagens,
-      marcas: el.marcas, logo_escura: el.logo_escura, pagina: p, ficha: f, validarReal: L.validarReal });
+      marcas: el.marcas, logo_escura: el.logo_escura, pagina: p, ficha: f, validarReal: L.validarReal, ia: { url: IA_URL, pagina: idIa } });
+    iaPaginas[p.slug || ''] = { id: idIa, contexto: E.contextoAssistente(d, { modo: 'real', perfil: seg.perfil }) };
     res.avisos.forEach((a) => avisos.add(a));
     res.decisoes.forEach((x) => decisoes.add(x));
     if (!res.html) { res.erros.forEach((e) => erros.push(p.servico + ': ' + e)); return; }
-    L.conferirReal(res.html, { saude: f.cliente.setor !== 'geral' }).erros.concat(E.conferir(res.html, { extras: (p.extras || []).length > 0 }).erros).forEach((e) => erros.push(p.servico + ': ' + e));
+    L.conferirReal(res.html, { saude: f.cliente.setor !== 'geral' }).erros.concat(E.conferir(res.html, { extras: (p.extras || []).length > 0, ia: true }).erros).forEach((e) => erros.push(p.servico + ': ' + e));
     htmlPorSlug[p.slug || ''] = res.html;
     gravar(path.join(inv.saida, 'site', p.slug ? p.slug : '', 'index.html'), res.html);
   });
@@ -223,6 +237,9 @@ export function paginasElegantes(inv, f, plano, X, L, E, midia, ig, assets, wa) 
   const usados = Object.values(htmlPorSlug).join('\n');
   for (const n of fs.readdirSync(assets)) if (/^(foto|marca)-/.test(n) && !usados.includes('assets/' + n)) fs.rmSync(path.join(assets, n));
   if (!erros.length) {
+    RA.reg.paginas = iaPaginas; RA.reg.cliente = texto(f.cliente.nome); RA.reg.atualizado_em = new Date().toISOString();
+    gravar(RA.arq, JSON.stringify(RA.reg, null, 2) + '\n');
+    decisoes.add('assistente de IA com texto e voz em todas as páginas (' + Object.keys(iaPaginas).length + ', ADR-019)');
     if (!guardada || guardada.segmento !== comp.segmento) gravar(arqComp, JSON.stringify({ segmento: comp.segmento, hero: comp.hero, depoimentos: comp.depoimentos, logos: comp.logos, local: comp.local, escolhida_em: new Date().toISOString() }, null, 2) + '\n');
     // o exemplo fictício do repositório não entra no rodízio dos clientes reais
     if (!path.resolve(inv.pasta).startsWith(path.join(M2, 'exemplos'))) {
@@ -331,7 +348,7 @@ async function etapaEntregas(inv, X, L, O, E, args = []) {
 }
 
 /** Publica as páginas: prévia interna (previa.win7.ai) ou o domínio do cliente. Confere antes de subir. */
-async function etapaPublicar(inv, L, args) {
+async function etapaPublicar(inv, L, args, E) {
   const site = path.join(inv.saida, 'site');
   if (!fs.existsSync(path.join(site, 'index.html'))) { console.log('❌ Rode a etapa entregas antes: não há página montada.'); process.exit(1); }
   const f = lerJson(inv.ficha), saude = f.cliente.setor !== 'geral';
@@ -342,8 +359,15 @@ async function etapaPublicar(inv, L, args) {
   (function varrer(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== 'assets' && n !== 'politica-de-privacidade') varrer(p); } else if (n === 'index.html') paginas.push(p); } })(site);
   const erros = [];
   paginas.forEach((p) => L.conferirReal(ler(p), { saude, publicar: !!dominio }).erros.forEach((e) => erros.push(path.relative(site, p) + ': ' + e)));
+  // ADR-019: toda LP sai com o assistente de IA (texto e voz); página sem ele não sobe
+  const RA = registroAssistente(inv.pasta);
+  paginas.forEach((p) => {
+    const html = ler(p);
+    if (E && E.conferir(html, { ia: true, extras: true }).erros.some((e) => e.includes('ADR-019'))) erros.push(path.relative(site, p) + ': sem o assistente de IA com texto e voz. Remonte com a etapa entregas (modelo elegante), nunca com --padrao.');
+    else { const m = /"ia":\{"url":"[^"]+","pagina":"([a-z0-9]{6,40})"/.exec(html); if (!m || !Object.values(RA.reg.paginas).some((x) => x.id === m[1])) erros.push(path.relative(site, p) + ': assistente sem registro em assistente.json. Rode a etapa entregas de novo.'); }
+  });
   if (erros.length) { erros.forEach((e) => console.log('❌ ' + e)); console.log('RESULTADO: publicação recusada.'); process.exit(1); }
-  const py = (extra) => spawnSync(PY, ['-X', 'utf8', path.join(M2, 'scripts', 'publicar_pagina.py'), site, ...extra], { stdio: 'inherit' });
+  const py = (extra) => spawnSync(PY, ['-X', 'utf8', path.join(M2, 'scripts', 'publicar_pagina.py'), site, '--assistente', RA.arq, ...extra], { stdio: 'inherit' });
   if (previa) {
     const arq = path.join(inv.saida, 'previa.json');
     const reg = fs.existsSync(arq) ? lerJson(arq) : { token: Array.from(crypto.randomBytes(12), (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('') };
@@ -581,7 +605,7 @@ async function principal() {
   if (etapa === 'ler') return etapaLer(inv, X, O, L);
   if (etapa === 'ficha') return etapaFicha(inv, X);
   if (etapa === 'entregas' || etapa === 'pagina') return etapaEntregas(inv, X, L, O, E, process.argv.slice(2));
-  if (etapa === 'publicar') return etapaPublicar(inv, L, process.argv.slice(2));
+  if (etapa === 'publicar') return etapaPublicar(inv, L, process.argv.slice(2), E);
   if (etapa === 'googlex') process.exit(await etapaGooglex(inv, { X, E }, process.argv.slice(2)));
   if (etapa === 'equipe') return etapaEquipe(inv, X, Q, process.argv.slice(2));
   console.log('Etapa desconhecida: ' + etapa); process.exit(2);

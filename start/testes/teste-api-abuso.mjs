@@ -165,6 +165,12 @@ try {
   const pre = await fetch(B + '/api/assistente/perguntar', { method: 'OPTIONS', headers: { Origin: 'https://modelo.win7.ai', 'Access-Control-Request-Method': 'POST' } });
   check(pre.status === 204 && pre.headers.get('access-control-allow-origin') === 'https://modelo.win7.ai', 'assistente: o navegador da página dos modelos é liberado (CORS só para as páginas da Win7)');
   check((await ia('perguntar', { pagina: tk, pergunta: 'oi' }, 'https://atacante.exemplo')).status === 403, 'assistente: outra origem recusada');
+  // ADR-019: o domínio do cliente publicado pelo robô 3 fica liberado (marca gravada na publicação); os outros continuam fora
+  fs.mkdirSync(path.join(inst.dados, 'assistente-origens'), { recursive: true });
+  fs.writeFileSync(path.join(inst.dados, 'assistente-origens', 'www.clinica-exemplo.com.br.json'), '{}');
+  const preCli = await fetch(B + '/api/assistente/perguntar', { method: 'OPTIONS', headers: { Origin: 'https://www.clinica-exemplo.com.br', 'Access-Control-Request-Method': 'POST' } });
+  check(preCli.status === 204 && preCli.headers.get('access-control-allow-origin') === 'https://www.clinica-exemplo.com.br' && (await ia('perguntar', { pagina: tk, pergunta: 'oi' }, 'https://outra-clinica.com.br')).status === 403
+    && (await ia('perguntar', { pagina: tk, pergunta: 'oi' }, 'https://www.clinica-exemplo.com.br.atacante.exemplo')).status === 403, 'assistente: domínio do cliente publicado pelo robô 3 liberado; domínio sem registro recusado (ADR-019)');
   check((await ia('perguntar', { pagina: 'naoexiste00', pergunta: 'oi' })).status === 404, 'assistente: página sem contexto recusada');
   const urg = await ia('perguntar', { pagina: tk, pergunta: 'Estou com falta de ar e dor no peito' });
   check(urg.j?.tipo !== 'urgencia' && !/192|samu|bombeiro/i.test(JSON.stringify(urg.j)), 'assistente: sem chamada de emergência (ADR-013): queixa de saúde segue para a IA, sem SAMU nem bombeiros');

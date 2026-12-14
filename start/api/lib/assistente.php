@@ -77,6 +77,8 @@ function ia_cors(): void {
     $origem = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
     $extras = (array) (ler_json('config.json', [])['origens'] ?? []);
     $ok = in_array($origem, array_merge(IA_ORIGENS, $extras), true) || preg_match('#^https://(previa|modelo)\.win7\.ai$#', $origem);
+    // domínio de cliente com página publicada pelo robô 3 (ADR-019): a publicação grava assistente-origens/<domínio>.json
+    if (!$ok && preg_match('#^https://([a-z0-9-]+(\.[a-z0-9-]+)+)$#', $origem, $mh)) $ok = is_file(caminho('assistente-origens/' . $mh[1] . '.json'));
     if (!$ok) erro(403, 'ORIGEM', 'Requisição recusada.');
     header('Access-Control-Allow-Origin: ' . $origem);
     header('Vary: Origin');

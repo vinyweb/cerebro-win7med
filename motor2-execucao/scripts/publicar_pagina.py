@@ -15,6 +15,8 @@ import hashlib
 import json
 import re
 import subprocess
+import tempfile
+import time
 import sys
 import urllib.request
 from pathlib import Path
@@ -141,6 +143,41 @@ def garantir_previa():
         (Path(__file__).parent / ".previa-raiz-ok").write_text("ok\n", encoding="utf-8")
 
 
+DADOS_START = "start-cerebro-dados"  # pasta de dados do start (fora da pasta pública), onde o assistente lê o contexto
+
+
+def registrar_assistente(arq, dominio=None, simular=False):
+    """ADR-019: toda LP sai com o assistente de IA (texto e voz) do start. Grava o contexto de cada página
+    e, no domínio do cliente, libera a origem para o navegador da página falar com o assistente."""
+    if not arq or not Path(arq).exists():
+        sys.exit("Falta assistente.json na pasta do cliente: toda LP sai com o assistente de IA. Rode a etapa entregas de novo.")
+    reg = json.loads(Path(arq).read_text(encoding="utf-8"))
+    paginas = [x for x in (reg.get("paginas") or {}).values() if re.fullmatch(r"[a-z0-9]{6,40}", str(x.get("id", ""))) and isinstance(x.get("contexto"), dict)]
+    if not paginas:
+        sys.exit("assistente.json sem páginas: rode a etapa entregas de novo.")
+    hosts = [dominio, "www." + dominio] if dominio else []
+    if simular:
+        print(f"   (simulação) registraria o assistente de {len(paginas)} página(s)" + (f" e liberaria {', '.join(hosts)}" if hosts else ""))
+        return
+    agora = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    for pasta in ("assistente", "assistente-origens"):
+        cpanel.api2("Fileman", "mkdir", path=f"{cpanel.HOME}/{DADOS_START}", name=pasta, permissions="0750")
+    with tempfile.TemporaryDirectory() as tmp:
+        for x in paginas:
+            a = Path(tmp) / f"{x['id']}.json"
+            a.write_text(json.dumps({"projeto": reg.get("cliente", ""), "contexto": x["contexto"], "atualizado_em": agora, "origem": "robo3"}, ensure_ascii=False), encoding="utf-8")
+            ok, erros = cpanel.enviar(a, f"{DADOS_START}/assistente")
+            if not ok:
+                sys.exit(f"Falha ao registrar o assistente da página: {erros}")
+        for h in hosts:
+            a = Path(tmp) / f"{h}.json"
+            a.write_text(json.dumps({"dominio": h, "liberado_em": agora}), encoding="utf-8")
+            ok, erros = cpanel.enviar(a, f"{DADOS_START}/assistente-origens")
+            if not ok:
+                sys.exit(f"Falha ao liberar {h} no assistente: {erros}")
+    print(f"🤖 assistente de IA (texto e voz) registrado em {len(paginas)} página(s)" + (f"; liberado para {', '.join(hosts)}" if hosts else ""))
+
+
 def main():
     args = sys.argv[1:]
     if not args or ("--previa" not in args and "--dominio" not in args):
@@ -149,12 +186,14 @@ def main():
     if not (site / "index.html").exists():
         sys.exit(f"Não há página montada em {site} (rode a etapa entregas antes).")
     simular = "--simular" in args
+    assistente = args[args.index("--assistente") + 1] if "--assistente" in args else ""
     if "--previa" in args:
         token = args[args.index("--previa") + 1]
         if not re.fullmatch(r"[a-z0-9]{12}", token):
             sys.exit("Token da prévia inválido.")
         garantir_previa()
         mkdir(PREVIA, token)
+        registrar_assistente(assistente)
         enviar_site(site, f"{PREVIA}/{token}")
         u, ok, info = conferir(f"https://{PREVIA}/{token}/", site)
         print(f"✅ prévia no ar: {u} (X-Robots-Tag: {info})" if ok else f"⚠️  enviado, mas a conferência falhou: {info}")
@@ -171,6 +210,7 @@ def main():
     if z["status"] != "active":
         print("⚠️  a zona ainda não está ativa: o Registro.br pode levar até algumas horas para propagar a troca de DNS.")
     garantir_addon(dominio, simular)
+    registrar_assistente(assistente, dominio, simular)
     enviar_site(site, dominio, simular)
     if simular:
         print(f"   (simulação) apontaria A @ e www de {dominio} para o servidor da Win7 com proxy, SSL Flexible e HTTPS forçado")

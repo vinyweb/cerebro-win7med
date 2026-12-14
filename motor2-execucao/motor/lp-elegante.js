@@ -457,6 +457,11 @@
     if (local < 0 || (logos >= 0 && local < logos)) erros.push('Localização fora do lugar (vem por último).');
     if (!opcoes.extras && /<section class="(servicos|paralaxe faixa-img)"/.test(corpo)) erros.push('Seção fora do padrão sem pedido.');
     if (!/<meta name="w7-modelo" content="elegante · /.test(html)) erros.push('Página sem a assinatura do modelo elegante.');
+    if (opcoes.ia) {
+      var catIa = null;
+      try { catIa = JSON.parse((/<script type="application\/json" id="w7-perguntas">([\s\S]*?)<\/script>/.exec(html) || [])[1] || 'null'); } catch (e) { catIa = null; }
+      if (!catIa || !catIa.ia || !catIa.ia.url || !/^[a-z0-9]{6,40}$/.test(String(catIa.ia.pagina || ''))) erros.push('Página sem o assistente de IA com texto e voz (ADR-019): toda LP sai com ele, no onboarding e na criação.');
+    }
     if (!/<div class="pergunta" id="pergunta">/.test(corpo) || !/class="pg-mic"/.test(corpo) || !/id="w7-perguntas"/.test(html)) erros.push('Página sem o campo de pergunta com microfone (ADR-011).');
     if (/tel:19[23]|\bsamu\b|bombeiro/i.test(html.replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=]+/g, ''))) erros.push('Chamada de emergência (SAMU ou bombeiros) na página: fora do padrão desde 09/12 (ADR-013).');
     return { erros: erros };

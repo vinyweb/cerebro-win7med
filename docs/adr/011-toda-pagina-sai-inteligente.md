@@ -16,6 +16,8 @@ As landing pages inteligentes da Win7 (campo de pergunta no estilo de prompt, co
 8. **Medição:** eventos `pergunta_ia` (com o tema, nunca o texto da pergunta), `pergunta_voz`, `pergunta_whatsapp` e `pergunta_urgencia` no dataLayer.
 9. **O motor confere:** página elegante sem o campo, sem o microfone ou sem o catálogo é reprovada (`LpEleganteW7.conferir`).
 
+> **Atualizado em 14/12/2026 (ADR-019):** toda LP do robô 3 sai também com o assistente de IA do start (texto e voz), e a publicação recusa página sem ele.
+
 ## Fora desta decisão
 - **IA generativa e voz pelo servidor** (resposta fora do catálogo, persona com nome, painel): continuam no núcleo de páginas inteligentes, que precisa de servidor. *Atualizado em 09/12 pela ADR-012: a LP modelo da reunião já usa o assistente do Gemini pelo servidor do start.* Quando um cliente for para lá, o campo desta página é trocado pelo do núcleo.
 - **`entregas --padrao`** (modelo antigo) e a **LP modelo da reunião** (Motor 1, ADR-006) não receberam o campo. Página no ar não deve sair pelo `--padrao` sem que o Viny peça.

@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import http from 'node:http';
 import { spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { carregar, conferirPacote, inventario, limparSobras, fotosDaEquipe, configEquipe, EQUIPE_MAC, travarCliente, ARQ, GUIA, PAPEIS } from './robo3.mjs';
+import { carregar, conferirPacote, inventario, limparSobras, fotosDaEquipe, configEquipe, EQUIPE_MAC, travarCliente, registroAssistente, IA_URL, ARQ, GUIA, PAPEIS } from './robo3.mjs';
 import * as GX from './googlex.mjs';
 const VENV_PY_ = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 const PY_ = process.env.W7_PYTHON || (fs.existsSync(VENV_PY_) ? VENV_PY_ : process.platform === 'win32' ? 'python' : 'python3');
@@ -557,6 +557,26 @@ const chaves = ['w7-ficha', 'w7-plano', 'title', 'description', 'subtitulo', 'po
   .concat(Object.keys(X.INTENCOES)).concat([...new Set(X.ROTEIRO_TIPOS)]);
 const faltam = chaves.filter((k) => !agente.includes('`' + k + '`') && !agente.includes(k));
 check(faltam.length === 0 && agente.includes('7, 6, 6, 6, 6, 6, 7, 7 e 7') && X.TEMPOS.join() === '7,6,6,6,6,6,7,7,7', `agente do robô 3 coerente com o motor ${faltam.join(', ')}`);
+
+// ADR-019: toda LP sai com o assistente de IA (texto e voz), no onboarding e na criação
+{
+  const comIa = elegante(0, { ctx: { ia: { url: IA_URL, pagina: 'abcdefghij123456' } } });
+  const catIa = JSON.parse((/<script type="application\/json" id="w7-perguntas">([\s\S]*?)<\/script>/.exec(comIa.html) || [])[1] || '{}');
+  check(E.conferir(e0.html, { ia: true }).erros.some((x) => x.includes('ADR-019')) && !E.conferir(comIa.html, { ia: true }).erros.some((x) => x.includes('ADR-019'))
+    && catIa.ia && catIa.ia.url === 'https://start.win7.ai/api/assistente' && catIa.ia.pagina === 'abcdefghij123456' && /Escreva ou mande um áudio/.test(comIa.html),
+    'assistente de IA: página com a IA do start passa; página só com o catálogo é reprovada (ADR-019)');
+  const tIa = fs.mkdtempSync(path.join(os.tmpdir(), 'w7-ia-'));
+  const r1 = registroAssistente(tIa); fs.writeFileSync(r1.arq, JSON.stringify(r1.reg)); const r2 = registroAssistente(tIa);
+  check(/^[a-z0-9]{16}$/.test(r1.reg.base) && r1.id('') === r2.id('') && r1.id('ressonancia') === r2.id('ressonancia') && r1.id('') !== r1.id('ressonancia') && /^[a-z0-9]{22}$/.test(r1.id('x')),
+    'assistente de IA: identificador fixo por página do cliente, o mesmo a cada remontagem');
+  // publicação recusa página sem a IA (nem chega ao servidor)
+  for (const n of ['ficha.json', 'plano.json']) fs.copyFileSync(path.join(EX, n), path.join(tIa, n));
+  fs.mkdirSync(path.join(tIa, 'entregas-win7', 'site'), { recursive: true });
+  fs.writeFileSync(path.join(tIa, 'entregas-win7', 'site', 'index.html'), e0.html);
+  const rp = spawnSync(process.execPath, [path.join(M2, 'scripts', 'robo3.mjs'), tIa, 'publicar', '--previa'], { encoding: 'utf8', env: Object.assign({}, process.env, { W7_LOCAL: '0' }) });
+  check(rp.status === 1 && /sem o assistente de IA com texto e voz/.test(rp.stdout) && /publicação recusada/.test(rp.stdout), 'publicação: página sem o assistente de IA é recusada antes de subir (ADR-019) ' + (rp.stdout + rp.stderr).slice(-300));
+  fs.rmSync(tIa, { recursive: true, force: true });
+}
 
 console.log(`\n${total} checagens do robô 3 · ${falhas ? falhas + ' falha(s)' : 'regressão ok'}`);
 process.exit(falhas ? 1 : 0);
