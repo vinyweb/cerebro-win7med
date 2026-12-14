@@ -659,7 +659,7 @@ a.cartao:hover .ir{background:var(--petroleo-fundo)}
     var b = e.target.closest && e.target.closest('[data-tut]');
     if (!b || !tutoriais) return;
     var t = tutoriais[+b.getAttribute('data-tut')], v = $('tut-video'), base = 'api/tutoriais/arquivo/';
-    v.innerHTML = t.legenda ? '<track kind="captions" srclang="pt-BR" label="Português" default src="' + base + esc(t.legenda) + '">' : '';
+    v.innerHTML = t.legenda ? '<track kind="captions" srclang="pt-BR" label="Português" src="' + base + esc(t.legenda) + '">' : '';
     v.poster = t.poster ? base + t.poster : '';
     v.src = base + t.arquivo;
     $('tut-titulo').textContent = t.titulo; $('tut-desc').textContent = t.descricao || '';
