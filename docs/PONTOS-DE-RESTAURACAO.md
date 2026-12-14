@@ -401,7 +401,7 @@
 - **Estado verificado neste ponto:** `npm test`: robô 3 com 127, API com 164 checagens; `audit.sh`: 24 ✅ e 0 ❌. `conexao` provada neste PC (credenciais idênticas) e o caminho sem conexão provado com host inexistente.
 
 ## PR-039 · 14/12/2026 · Robô 3 no Mac Mini e repositório na conta da Win7 (ADR-018)
-- **Commit:** o commit raiz deste repositório (`vinyweb/cerebro-win7med`) · **Tipo:** novo
+- **Commit:** `a846aff` (raiz deste repositório, `vinyweb/cerebro-win7med`) · **Tipo:** novo
 - **O que entrou:** modo Mac Mini do robô 3 (`NO_MAC`): configuração lida direto de `/Users/Shared/cerebro-config/`, `W7_CREDENCIAIS` apontado para lá, pacote da equipe copiado sem SSH, `conexao` que confere configuração e programas; Python por sistema (`python3` fora do Windows); trava por cliente (`.em-uso.json`); comando inicial do start abre a sessão no Mac Mini pelo conector; nenhuma menção à outra empresa (checagem por hash em todos os arquivos versionados); trava do pre-push contra as histórias antigas; agente e Gerador do robô 1 em `vinyweb/diagnostico-win7med`.
 - **Arquivos:** `motor2-execucao/scripts/robo3.mjs`, `teste-robo3.mjs`, `motor1-diagnostico/onboarding/onboarding.js`, `motor1-diagnostico/scripts/cliente.mjs`, `teste-regressao.mjs`, `scripts/build.mjs`, `.githooks/pre-push`, `.githooks/raiz-privada`, agente e skill do robô 3, ADR-009 (adendo), ADR-018, `AGENTS.md`, `INSTALAR.md`, `ESTADO.md`, `README.md`, docs.
 - **Para voltar:** a versão anterior está na tag `ponto/antes-mac-mini` do pacote de autoria do Viny; o código desta versão roda também fora do Mac Mini (W7_LOCAL=0 e o caminho por SSH).
