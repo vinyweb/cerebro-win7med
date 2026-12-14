@@ -187,13 +187,9 @@
 - 18/11: repositório público com história saneada e histórico privado (ADR-009).
 
 ## Próximos 3 passos (concretos, executáveis)
-- Conector GoogleX no real: o Viny cria no GoogleX a chave de escopo `rascunho` e põe `GOOGLEX_API` e `GOOGLEX_CHAVE` no `.segredos/credenciais.env` (com as linhas do cPanel e da Cloudflare); rodar `googlex --simular` e `googlex` num cliente de teste do GoogleX (nunca cliente real), conferir a sala do rascunho com o selo "Do Cérebro · site pendente", o `publicar --dominio` pondo o link e apagar o rascunho de teste.
-- Rodar o robô 3 inteiro no próximo cliente real até os avisos: conferir o rascunho da etapa `googlex` (id, link e avisos de corte) e as mensagens da Alice chegando (campanha, Google Meu Negócio, VoIP e as da coordenação).
-- A equipe testa o onboarding com duas pessoas no mesmo projeto, numa reunião real (ADR-015).
-0. A equipe testa o fluxo inicial com um cliente novo: Gerar na Análise, conferir o link da LP modelo (agora com a identidade da logo) e perguntar por texto e por áudio. Páginas de outros clientes já no ar com o 192 (núcleo de LPs, Lis) só mudam com pedido do Viny. Depois: expiração de 30 dias dos modelos do start no cron, IA nas páginas reais do robô 3 e o perfil de gastronomia quando aparecer cliente desse segmento.
-1. O Viny abre `.segredos/ACESSOS-START.html`, entra, cria a senha e adiciona a equipe pela aba Equipe. Se quiser, cancela em Equipe o convite antigo, o sem e-mail.
-2. O Viny guarda a chave da cópia do dia (`.segredos/start-copia.env`) no gerenciador de senhas.
-3. Ensaio de restauração uma vez por mês, com a cópia mais recente de `Documentos\Backups Win7\cerebro`.
+- Remontar e publicar de novo as prévias que subiram sem o assistente de IA (ADR-019): Anato e São Camilo (pastas no PC do Cleiton, que primeiro troca a cópia do Cérebro pela de `vinyweb`) e, se o Viny quiser, ACLIV e Unirad.
+- Primeiro cliente real inteiro pelo Mac Mini (ADR-018): comando inicial do start, sessão aberta pelo conector, robô 3 até os avisos da Alice. Antes: alinhar com o Alan o uso do `abrir_sessao` e a conta do Claude do Mac Mini.
+- Vídeos tutoriais das 5 etapas (start congelado na tag `ponto/tutoriais-v1`): equipe assiste e aponta dúvida; revisão mensal, refazendo só o capítulo que mudou.
 
 ## Bloqueios / pendências
 - P-01 e P-02 (AGENTS.md): prospect e transcrição reais para fechar as fases F2 e F7.
@@ -214,8 +210,7 @@
 - **GoogleX (googlex.win7.ai, HostGator):** rascunho da campanha pela API v1 com chave de escopo `rascunho` (ADR-017), chave só em `.segredos/credenciais.env`. Se cair, a etapa `googlex` para com o motivo e a campanha segue no CSV do Editor.
 - **Cloudflare (zona win7.ai, conta da Win7, SSL Full):** registros A com proxy para o servidor (o IP de origem nunca vai para o código).
 - **GitHub (conta vinyweb, da Win7, desde 14/12/2026):**
-  - este repositório (público);
-  - o histórico privado;
+  - este repositório (público, história nova desde 14/12; a anterior fica no pacote de autoria do Viny, fora do GitHub);
   - o Gerador público em GitHub Pages (`diagnostico-win7med`).
 
 - **Robô 3 no Mac Mini (14/12, ADR-018, pedido do Viny):** o projeto de um cliente ficou preso no computador de um operador. Agora o robô roda no Mac Mini, acionado pelo conector Mac Mini Win7 da conta (sem SSH): código em `~/projects/projects/cerebro-win7med`, clientes em `~/projects/projects/cerebro-clientes/`, configuração oficial em `/Users/Shared/cerebro-config/` (ACL de leitura para o usuário do conector), trava por cliente, `conexao` sem SSH lá dentro. Repositório público na conta `vinyweb`, com um commit sem história; agente e Gerador do robô 1 em `vinyweb/diagnostico-win7med`. Em aberto (decisão do Viny): backup diário fora do Mac Mini, licença do código, suplente para confirmar envios, alinhar com o sócio da Win7 a abertura de sessões no Mac Mini.
