@@ -413,3 +413,10 @@
 - **Arquivos:** `motor2-execucao/motor/lp-elegante.js`, `motor2-execucao/scripts/robo3.mjs`, `publicar_pagina.py`, `teste-robo3.mjs`, `start/api/lib/assistente.php`, `start/testes/teste-api-abuso.mjs`, ADR-011 (nota), ADR-019, agente e skill do robô 3, `ESTADO.md`.
 - **Para voltar:** reverter o commit; as páginas já publicadas com a IA continuam funcionando enquanto existir a marca do domínio no servidor.
 - **Estado verificado neste ponto:** robô 3 com 133 checagens; API com 165; auditoria sem ❌.
+
+## PR-041 · 14/12/2026 · Perfil serviços em geral e start revisado antes dos tutoriais (ADR-020)
+- **Commit:** `19832e6` · **Tipo:** novo
+- **O que entrou:** perfil `servicos` (motivo `pontos`, sem gatilhos, só reserva); onboarding fora da saúde usa a reserva em vez do modelo antigo. Este é o ponto congelado do start para gravar os vídeos tutoriais.
+- **Arquivos:** `segmentos.json`, `tema.html`, `lp-elegante.js`, `apresentacao.js`, `teste-robo3.mjs`, ADR-020, `ESTADO.md`.
+- **Para voltar:** reverter o commit (o onboarding volta a cair no modelo antigo fora da saúde).
+- **Estado verificado neste ponto:** `npm test` (robô 1 ok, robô 3 com 134, API com 165), `audit.sh` sem ❌, `qa_start.py` ok (fluxo completo no navegador em computador, tablet e celular).
