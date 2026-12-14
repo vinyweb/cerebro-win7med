@@ -41,7 +41,7 @@ footer{width:min(860px,100% - 32px);margin-inline:auto;padding-bottom:28px;color
   <section class="cartao">
     <span class="n">1</span>
     <h2>Copie o comando inicial</h2>
-    <p>Cole numa conversa nova do Claude Code e envie. O robô 3 é ativado na hora.</p>
+    <p>Cole numa conversa nova do Claude desta conta e envie. O robô 3 roda no Mac Mini da Win7: o Claude abre a sessão lá e devolve um link para você continuar nela (ADR-018).</p>
     <div>
       <div class="acoes"><button type="button" id="copiar">Copiar comando inicial</button></div>
       <p class="msg" id="msg" role="status"></p>
@@ -50,14 +50,14 @@ footer{width:min(860px,100% - 32px);margin-inline:auto;padding-bottom:28px;color
   </section>
   <section class="cartao">
     <span class="n">2</span>
-    <h2>Passe o endereço da pasta do cliente</h2>
-    <p>O robô pede o caminho da pasta no computador (não use o Google Drive). Qualquer formato serve: JSON, HTML, PDF, DOCX ou TXT, com qualquer nome. A pasta tem:</p>
+    <h2>Passe os arquivos do cliente</h2>
+    <p>O Claude pede os arquivos e copia os de texto para a pasta do cliente no Mac Mini (não use o Google Drive). Logo, vídeos e PDFs de convênio não passam pelo conector: avise o Viny para colocá-los na pasta do cliente no Mac Mini. Qualquer nome serve. O cliente precisa de:</p>
     <ul><li>o diagnóstico (o HTML ou o PDF baixado da análise, ou os dados em JSON);</li><li>o mapeamento da reunião (o PDF, o HTML ou o JSON baixado no fim da apresentação);</li><li>a transcrição da reunião do Gemini (PDF, DOCX ou TXT);</li><li>a logo e, se houver, os vídeos e a pasta <code>convenios</code>.</li></ul>
   </section>
   <section class="cartao">
     <span class="n">3</span>
     <h2>Aprove em dois pontos</h2>
-    <p>Primeiro a ficha do cliente. Depois a prévia das páginas, com a copy, os roteiros e o planejamento de Google Ads. Só então o robô publica no domínio.</p>
+    <p>Primeiro a ficha do cliente. Depois a prévia das páginas (todas com o assistente de IA de texto e voz), com a copy, os roteiros e o planejamento de Google Ads. Só então o robô publica no domínio. No fim, a equipe fixa recebe os avisos pela Alice.</p>
   </section>
 </main>
 <footer>Cérebro Win7 Med · uso interno</footer>
@@ -68,10 +68,10 @@ footer{width:min(860px,100% - 32px);margin-inline:auto;padding-bottom:28px;color
     var r = document.createRange(); r.selectNodeContents(document.getElementById('comando'));
     var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    msg.textContent = ok ? 'Comando copiado. Cole numa conversa nova do Claude Code.' : 'Texto selecionado: copie com Ctrl+C.';
+    msg.textContent = ok ? 'Comando copiado. Cole numa conversa nova do Claude.' : 'Texto selecionado: copie com Ctrl+C.';
   }
   document.getElementById('copiar').addEventListener('click', function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(function () { msg.textContent = 'Comando copiado. Cole numa conversa nova do Claude Code.'; }, manual);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(function () { msg.textContent = 'Comando copiado. Cole numa conversa nova do Claude.'; }, manual);
     else manual();
   });
 })();

@@ -327,7 +327,7 @@
     if (!lista(d.perguntas_reuniao).length) a('Sem perguntas para a reunião de onboarding.');
     lista(d.pendencias).forEach(function (p) { a('Pendência do agente: ' + texto(p)); });
     if (d.lp_modelo && texto(d.lp_modelo.url) && !urlModelo(d)) a('Link do modelo de página fora do padrão (https://<site>/m/<12 letras ou números>/): ignorado.');
-    else if (!texto((d.lp_modelo || {}).url)) a('Sem o link da página modelo (lp_modelo.url): a apresentação monta o modelo neste navegador, com a logo do passo 3 e as cores dela. Para ter o link no ar (modelo.win7.ai), rode cliente.mjs --publicar no Claude Code.');
+    else if (!texto((d.lp_modelo || {}).url)) a('Sem o link da página modelo no diagnóstico: no start ela é publicada sozinha em modelo.win7.ai, com o layout do segmento e o assistente de IA, assim que o projeto é salvo. Fora do start, a apresentação monta o modelo neste navegador.');
     function longos(x, trilha) {
       if (typeof x === 'string' && x.length > 420) a('Texto longo em ' + trilha + ' (' + x.length + ' caracteres). Na reunião ninguém lê parede de texto: encurte.');
       else if (Array.isArray(x)) x.forEach(function (v2, i) { longos(v2, trilha + '[' + i + ']'); });
