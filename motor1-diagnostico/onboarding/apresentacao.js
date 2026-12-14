@@ -411,8 +411,8 @@
     if (!cores && coresLogo && coresLogo.length) cores = L.paletaDaLogo(coresLogo, (diag.restricoes || {}).cores_vetadas || []);
     var seg = E.segmentoDoDiagnostico(diag, el.perfis);
     if (seg.erro) {
-      // segmento sem perfil: saúde vai para o perfil de clínica; fora da saúde, fica o modelo anterior
-      var reserva = (diag.cliente || {}).setor === 'geral' ? '' : 'clinica-medica';
+      // segmento sem perfil: saúde vai para o perfil de clínica; fora da saúde, para o perfil de serviços em geral (ADR-020: toda LP com IA)
+      var reserva = (diag.cliente || {}).setor === 'geral' ? 'servicos' : 'clinica-medica';
       if (!reserva || !el.perfis[reserva] || el.perfis[reserva].rascunho) return null;
       seg = { chave: reserva, perfil: el.perfis[reserva] };
     }

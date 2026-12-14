@@ -578,5 +578,17 @@ check(faltam.length === 0 && agente.includes('7, 6, 6, 6, 6, 6, 7, 7 e 7') && X.
   fs.rmSync(tIa, { recursive: true, force: true });
 }
 
+// ADR-020: fora da saúde, segmento sem layout próprio usa o perfil de serviços em geral, com a IA (nunca o modelo antigo)
+{
+  const fG = clone(ficha); fG.cliente.setor = 'geral';
+  const dG = X.dadosPagina(fG, plano, plano.paginas[0], { logo: 'logo.png' }, {});
+  const cG = E.escolherComposicao('servicos', segs.servicos, 'Loja Exemplo', null, null, null);
+  const g = E.montar(dG, { modelo: tema, wa: waIco, base: dG.real.raiz + 'assets/', perfil: segs.servicos, segmento: 'servicos', composicao: cG, identidade: null, imagens: {}, marcas: null, pagina: plano.paginas[0], ficha: fG, validarReal: L.validarReal, ia: { url: IA_URL, pagina: 'servicos000001' } });
+  const apres = ler(path.join(RAIZ, 'motor1-diagnostico', 'onboarding', 'apresentacao.js'));
+  check(g.html && E.conferir(g.html, { ia: true }).erros.length === 0 && /class="pontos"/.test(g.html) && segs.servicos.gatilhos.length === 0
+    && !/paciente|consulta/i.test(JSON.stringify(segs.servicos.rotulos) + segs.servicos.cta_modelo) && /setor === 'geral' \? 'servicos' : 'clinica-medica'/.test(apres),
+    'perfil de serviços em geral: fora da saúde o onboarding sai no modelo elegante com a IA, sem palavra de saúde (ADR-020) ' + (g.erros || []).join(' | '));
+}
+
 console.log(`\n${total} checagens do robô 3 · ${falhas ? falhas + ' falha(s)' : 'regressão ok'}`);
 process.exit(falhas ? 1 : 0);

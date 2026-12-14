@@ -8,7 +8,7 @@
   var VERSAO = '1.1.0';
   var LETRAS = 'ABCDEFGHIJ'.split('');
   var HEROS = ['dividido', 'editorial', 'painel'], DEPS = ['escada', 'palco', 'leque'], LOGOS = ['fios', 'cartoes', 'faixa'], LOCAIS = ['foto', 'mapa'];
-  var MOTIVOS = ['rastro', 'mapa', 'moleculas', 'brilho', 'seda', 'pulso'];
+  var MOTIVOS = ['rastro', 'mapa', 'moleculas', 'brilho', 'seda', 'pulso', 'pontos'];
   var PLAY = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
@@ -137,6 +137,16 @@
         fios += '<path style="stroke-width:' + n1(1 + s() * 2.6) + ';opacity:' + (0.18 + s() * 0.34).toFixed(2) + '" d="' + suave(pts, false) + '"/>';
       }
       return '<svg class="seda" viewBox="0 0 2400 560" preserveAspectRatio="none" aria-hidden="true">' + fios + '</svg>';
+    }
+    if (m === 'pontos') {
+      var pts2 = '', q = 0;
+      for (var rr = 0; rr < 9; rr++) for (var cc = 0; cc < 16; cc++) {
+        var px = 30 + cc * 46, py = 30 + rr * 46, ex = (px - 375) / 360, ey = (py - 214) / 200;
+        if (ex * ex + ey * ey > 1) continue;
+        var aceso = s() < 0.14;
+        pts2 += '<circle' + (aceso ? ' class="n2" style="--d:' + (0.4 + (q++) * 0.18).toFixed(2) + 's"' : '') + ' cx="' + px + '" cy="' + py + '" r="' + (aceso ? 4.5 : 2.4) + '"/>';
+      }
+      return '<svg class="pontos" viewBox="0 0 750 430" aria-hidden="true">' + pts2 + '</svg>';
     }
     if (m === 'pulso') {
       var d = 'M0 90', xs = [150 + s() * 60, 560 + s() * 60, 950 + s() * 60];
