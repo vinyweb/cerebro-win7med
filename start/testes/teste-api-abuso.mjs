@@ -1,7 +1,7 @@
 // Regressão da API do start.win7.ai (ADR-008): contas por convite, sessão, limites, projetos salvos e equipe.
 // Roda contra uma instância descartável do PHP (start/testes/instancia.mjs). Uso: node start/testes/teste-api-abuso.mjs
 // Precisa de `npm run build` antes (o roteador serve dist/start) e do PHP 8 (no Windows, o do winget).
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -328,6 +328,52 @@ try {
   check((await fetch(B + '/api/lib/cron.php')).status === 403, 'o cron não roda pela web');
   check((await req('GET', 'projetos', { cookie: admin })).j.projetos.length === 1 && (await req('GET', 'projetos?arquivados=1', { cookie: admin })).j.projetos.length === 2, 'arquivado sai da lista e volta com "mostrar arquivados"');
   check((await req('PUT', `projetos/${p3.j.id}/onboarding`, { cookie: admin, corpo: { respostas: respostas('x') } })).status === 404, 'projeto arquivado não recebe gravação');
+  // ---------------------------------------------------------------- armazém no Mac Mini (ADR-021)
+  {
+    const raizA = path.join(inst.dados, '..', 'armazem-teste-' + process.pid), exige = path.join(raizA, 'disco'), chaveA = crypto.randomBytes(32).toString('hex'), porta = 20000 + (process.pid % 20000);
+    fs.mkdirSync(exige, { recursive: true });
+    const envA = path.join(raizA, 'a.env'), U = `http://127.0.0.1:${porta}`, cab = { 'x-armazem-chave': chaveA };
+    fs.writeFileSync(envA, `ARMAZEM_CHAVE=${chaveA}\nARMAZEM_RAIZ=${path.join(exige, 'arquivos')}\nARMAZEM_EXIGE=${exige}\nARMAZEM_PORTA=${porta}\n`);
+    const ligar = async () => { const p = spawn(process.execPath, [path.join(RAIZ, 'armazem', 'armazem.mjs'), '--env', envA], { windowsHide: true, stdio: 'ignore' }); for (let n = 0; n < 50; n++) { try { if ((await fetch(U + '/saude')).ok) break; } catch { /* subindo */ } await new Promise((r) => setTimeout(r, 100)); } return p; };
+    const desligar = (p) => new Promise((r) => { p.once('exit', r); p.kill(); });
+    const semSaude = () => fs.rmSync(path.join(inst.dados, 'estado', 'armazem-saude.json'), { force: true });
+    const rodada = () => { const t = cron(['--armazem']).stdout.trim(); return t ? JSON.parse(t) : { armazem: 'ok', enviados: 0, faltam: 0 }; };
+    const guardado = (rel) => path.join(exige, 'arquivos', ...rel.split('/'));
+    const video = () => fetch(B + '/api/tutoriais/arquivo/01-teste.mp4', { headers: { Cookie: admin, Range: 'bytes=4-7' }, redirect: 'manual' });
+    let proc = await ligar();
+    try {
+      check(rodada().armazem === 'desligado' && (await video()).status === 206, 'armazém sem configuração: nada muda no start');
+      fs.writeFileSync(path.join(inst.dados, 'armazem.json'), JSON.stringify({ url: U, chave: chaveA })); semSaude();
+      const r1 = rodada(), r2 = rodada();
+      const indice = fs.readFileSync(path.join(inst.dados, 'projetos', 'indice.json'));
+      check(r1.armazem === 'ok' && r1.enviados > 5 && r1.faltam === 0 && r2.enviados === 0 && fs.readFileSync(guardado('projetos/indice.json')).equals(indice) && fs.existsSync(guardado('copias/' + c1.copia.arquivo)), 'armazém: a rodada leva projetos, histórico e cópias, idênticos; a seguinte não repete');
+      const tudo = fs.readdirSync(path.join(exige, 'arquivos'), { recursive: true }).map(String).join('\n');
+      check(!/usuarios|convites|sessoes|segredos|chave|config|armazem\.json/.test(tudo), 'armazém: contas, convites, sessões e chaves nunca saem da hospedagem em aberto');
+      const v = await video(), loc = v.headers.get('location') || '';
+      const parte = await fetch(loc, { headers: { Range: 'bytes=4-7' } });
+      check(v.status === 302 && loc.startsWith(U + '/p/tutoriais/') && parte.status === 206 && await parte.text() === '4567', 'armazém: com sessão, o vídeo sai do Mac por endereço assinado, em pedaços');
+      const vencido = 1000000000, sv = crypto.createHmac('sha256', chaveA).update(`tutoriais/01-teste.mp4\n${vencido}`).digest('hex');
+      const ep = String(Math.floor(Date.now() / 1000) + 600), sp = crypto.createHmac('sha256', chaveA).update(`projetos/indice.json\n${ep}`).digest('hex');
+      const st = async (rota, o) => (await fetch(U + rota, o)).status;
+      check(await st(`/p/tutoriais/01-teste.mp4?e=${vencido}&s=${sv}`) === 403 && await st(loc.slice(U.length).replace(/s=.{4}/, 's=0000')) === 403 && await st(`/p/projetos/indice.json?e=${ep}&s=${sp}`) === 403 && await st('/o/projetos/indice.json') === 401 && (await req('GET', 'tutoriais/arquivo/01-teste.mp4')).status === 401, 'armazém: endereço vencido, adulterado ou de projeto, e pedido sem chave ou sem sessão, recusados');
+      check(await st('/o/projetos/indice.json', { method: 'DELETE', headers: cab }) === 405 && await st('/o/.versoes/x', { headers: cab }) === 400 && await st('/o/a/..%2f..%2fa.env', { headers: cab }) === 404 && fs.existsSync(guardado('projetos/indice.json')), 'armazém: nem com a chave dá para apagar, ver as versões guardadas ou sair da pasta');
+      await fetch(U + '/o/projetos/teste.json', { method: 'PUT', headers: cab, body: 'um' }); await fetch(U + '/o/projetos/teste.json', { method: 'PUT', headers: cab, body: 'dois' });
+      const versoes = fs.readdirSync(guardado('.versoes/projetos')).filter((f) => f.startsWith('teste.json.'));
+      check(fs.readFileSync(guardado('projetos/teste.json'), 'utf8') === 'dois' && versoes.length === 1 && fs.readFileSync(guardado('.versoes/projetos/' + versoes[0]), 'utf8') === 'um', 'armazém: sobrescrever guarda a versão anterior');
+      fs.mkdirSync(path.join(inst.dados, 'backups', '2020-01-01'), { recursive: true });
+      fs.writeFileSync(path.join(inst.dados, 'backups', '2020-01-01', 'f.json'), '{"a":1}');
+      fs.renameSync(exige, exige + '-fora'); semSaude();
+      const semDisco = rodada();
+      check(semDisco.armazem === 'fora do ar' && semDisco.faltam >= 1 && !fs.existsSync(exige) && (await video()).status === 206, 'armazém: sem o SSD nada é gravado no disco interno, o envio espera e o vídeo sai da hospedagem');
+      fs.renameSync(exige + '-fora', exige);
+      await desligar(proc); proc = null; semSaude();
+      const caiu = rodada();
+      check(caiu.armazem === 'fora do ar' && caiu.faltam >= 1 && (await video()).status === 206 && (await req('GET', 'projetos', { cookie: admin })).status === 200, 'armazém: Mac desligado não derruba o start');
+      proc = await ligar();
+      const voltou = rodada();
+      check(voltou.armazem === 'ok' && voltou.enviados >= 1 && voltou.faltam === 0 && fs.existsSync(guardado('backups/2020-01-01/f.json')), 'armazém: quando o Mac volta, o que estava na fila é enviado');
+    } finally { if (proc) await desligar(proc); fs.rmSync(path.join(inst.dados, 'armazem.json'), { force: true }); fs.rmSync(raizA, { recursive: true, force: true }); }
+  }
   const sair = await req('POST', 'sair', { cookie: admin });
   check(sair.status === 200 && (await req('GET', 'eu', { cookie: admin })).status === 401, 'sair encerra a sessão no servidor');
 

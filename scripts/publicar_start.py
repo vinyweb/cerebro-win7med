@@ -34,7 +34,7 @@ from publicar_pagina import garantir_addon, mkdir, pegar  # noqa: E402
 
 DOMINIO = "start.win7.ai"
 PASTA_DADOS = "start-cerebro-dados"  # na pasta da conta, fora da pasta pública do domínio
-PERMITIDO = {"index.html", "analise.html", "robo3.html", "robots.txt", ".htaccess", "api/index.php", "api/lib/base.php", "api/lib/assistente.php", "api/lib/identidade.php", "api/lib/aovivo.php", "api/lib/copia.php", "api/lib/cron.php"}
+PERMITIDO = {"index.html", "analise.html", "robo3.html", "robots.txt", ".htaccess", "api/index.php", "api/lib/base.php", "api/lib/assistente.php", "api/lib/identidade.php", "api/lib/aovivo.php", "api/lib/copia.php", "api/lib/armazem.php", "api/lib/cron.php"}
 PHP_CLI = "/opt/cpanel/ea-php83/root/usr/bin/php"  # o PHP da linha de comando do cPanel (EasyApache), o mesmo do GoogleX
 CHAVE_LOCAL = RAIZ / ".segredos" / "start-copia.env"
 
@@ -111,7 +111,13 @@ def garantir_chave_ia():
 def garantir_cron():
     """De hora em hora, aos 17 minutos: a cópia sai uma vez por dia; se uma rodada falhar, a próxima tenta de novo."""
     atuais = cpanel.api2("Cron", "listcron").get("data", [])
-    if any(f"{DOMINIO}/api/lib/cron.php" in (c.get("command") or "") for c in atuais):
+    if not any("cron.php --armazem" in (c.get("command") or "") and DOMINIO in c["command"] for c in atuais):
+        linha = f"{PHP_CLI} {cpanel.HOME}/{DOMINIO}/api/lib/cron.php --armazem >> {cpanel.HOME}/{PASTA_DADOS}/logs/cron.log 2>&1"
+        r = cpanel.api2("Cron", "add_line", command=linha, minute="*/5", hour="*", day="*", month="*", weekday="*")
+        if not ((r.get("data") or [{}])[0].get("status") or r.get("event", {}).get("result")):
+            sys.exit(f"Não consegui criar o cron do armazém: {r.get('error') or r.get('data')}")
+        print("🕒 cron do armazém criado (a cada 5 minutos)")
+    if any(f"{DOMINIO}/api/lib/cron.php" in (c.get("command") or "") and "--armazem" not in c["command"] for c in atuais):
         return
     linha = f"{PHP_CLI} {cpanel.HOME}/{DOMINIO}/api/lib/cron.php >> {cpanel.HOME}/{PASTA_DADOS}/logs/cron.log 2>&1"
     r = cpanel.api2("Cron", "add_line", command=linha, minute="17", hour="*", day="*", month="*", weekday="*")

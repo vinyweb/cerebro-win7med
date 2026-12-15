@@ -12,6 +12,7 @@
 //   /api/equipe/usuarios (pessoa com senha temporária) · /api/equipe/redefinir (senha temporária nova)   (só administrador)
 declare(strict_types=1);
 require_once __DIR__ . '/lib/base.php';
+require_once __DIR__ . '/lib/armazem.php';
 require_once __DIR__ . '/lib/assistente.php';
 require_once __DIR__ . '/lib/identidade.php';
 require_once __DIR__ . '/lib/aovivo.php';
@@ -299,7 +300,11 @@ if ($metodo === 'GET' && $caminho === '/api/tutoriais') {
 }
 if ($metodo === 'GET' && preg_match('#^/api/tutoriais/arquivo/([0-9]{2}-[a-z0-9-]+\.(mp4|jpg|vtt))$#', $caminho, $mt)) {
     $arq = caminho('tutoriais/' . $mt[1]);
-    if (!is_file($arq)) erro(404, 'TUTORIAL', 'Vídeo não encontrado.');
+    // o vídeo sai do Mac Mini (ADR-021); com o Mac fora do ar, sai daqui enquanto houver o arquivo
+    if ($mt[2] === 'mp4' && ($destino = armazem_endereco('tutoriais/' . $mt[1]))) {
+        http_response_code(302); cabecalhos(['Location' => $destino, 'Cache-Control' => 'no-store']); exit;
+    }
+    if (!is_file($arq)) erro(404, 'TUTORIAL', 'Vídeo indisponível agora. Tente de novo em alguns minutos.');
     $tam = filesize($arq);
     $tipo = ['mp4' => 'video/mp4', 'jpg' => 'image/jpeg', 'vtt' => 'text/vtt; charset=utf-8'][$mt[2]];
     $ini = 0; $fim = $tam - 1;

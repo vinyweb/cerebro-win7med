@@ -10,6 +10,7 @@
 //  - a resposta falada só sai depois de um áudio da pessoa (permissão assinada, vale 3 minutos, uma por áudio).
 declare(strict_types=1);
 require_once __DIR__ . '/base.php';
+require_once __DIR__ . '/armazem.php';
 
 define('GEMINI_BASE', rtrim(getenv('GEMINI_BASE_URL') ?: 'https://generativelanguage.googleapis.com', '/'));
 const IA_MODELO_TEXTO = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
@@ -230,7 +231,9 @@ function ia_falar(string $texto): string {
     $pasta = DADOS . '/assistente-voz';
     if (!is_dir($pasta)) @mkdir($pasta, 0750, true);
     $arq = $pasta . '/' . sha1(IA_VOZ . "\n" . IA_ESTILO . "\n" . $texto) . '.wav';
-    if (is_file($arq)) { @touch($arq); return (string) file_get_contents($arq); }
+    if (is_file($arq)) return (string) file_get_contents($arq);
+    // frase antiga que já saiu daqui: o áudio guardado no Mac Mini evita gerar de novo
+    if (($guardado = armazem_ler('assistente-voz/' . basename($arq))) !== null && substr($guardado, 0, 4) === 'RIFF') return $guardado;
     $resp = ia_com_reserva(IA_MODELO_FALA, fn($m) => ['/v1beta/interactions', [
         'model' => $m,
         'input' => [['type' => 'user_input', 'content' => [['type' => 'text', 'text' => $texto, 'annotations' => [['type' => 'speech_metadata', 'style' => IA_ESTILO]]]]]],
