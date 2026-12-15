@@ -17,7 +17,11 @@ if not existentes:
     if not r.get("success"):
         sys.exit(f"Não consegui criar o endereço: {r.get('errors')}")
 elif existentes[0]["content"] != alvo:
-    sys.exit(f"{host} já existe e aponta para outro lugar: nada foi alterado")
+    if "ADR-021" not in (existentes[0].get("comment") or ""):
+        sys.exit(f"{host} já existe e aponta para outro lugar: nada foi alterado")
+    r = cloudflare.api("PUT", f"/zones/{z['id']}/dns_records/{existentes[0]['id']}", {"type": "CNAME", "name": host, "content": alvo, "proxied": True, "ttl": 1, "comment": "Armazém do start no Mac Mini (ADR-021)"})
+    if not r.get("success"):
+        sys.exit(f"Não consegui atualizar o endereço: {r.get('errors')}")
 print(f"endereço {host} -> túnel")
 with tempfile.TemporaryDirectory() as tmp:
     a = Path(tmp) / "armazem.json"
