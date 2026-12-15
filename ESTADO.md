@@ -3,6 +3,11 @@
 > Teste de validade: uma sessão nova retoma o trabalho lendo SÓ AGENTS.md + este arquivo.
 > **Repositório público** (ADR-009): este arquivo não leva nome de cliente, pasta de cliente, link com token, dado da equipe nem endereço do servidor. O estado de cada cliente real fica na pasta do cliente (fora do git, `LEIA-PRIMEIRO.md` ou `ESTADO.md` de lá) e nos projetos salvos do start.win7.ai. A história até 18/11/2026 (PR-001 a PR-022, com os clientes reais) está num repositório privado de histórico, fora deste.
 
+## Checkpoint 15/12/2026: armazém do start no Mac Mini (ADR-021, PR-043)
+- No ar: serviços `armazem-start` e `armazem-start-tunel` no PM2 do Mac Mini, arquivos em `/Volumes/Win7-SSD/Midia/start-win7`, endereço `arquivos-start.win7.ai`, cron a cada 5 minutos.
+- Pendente, com ok do Viny: apagar os originais da hospedagem. Antes disso: alguns dias de envio estável (`em_dia_em` em `estado/armazem.json`) e a cópia do SSD para o Drive terminar sem erro (em 15/12 a primeira ainda não tinha terminado, com limite de pedidos do Google; a rotina é do Mac, não deste projeto).
+- O login do Cloudflare salvo no Mac é de outra conta: túnel para win7.ai nasce no computador do Viny.
+
 ## Último checkpoint
 - **Fora da saúde, o onboarding também sai com a IA (14/12, ADR-020):** o segmento sem layout próprio usa o perfil novo "serviços em geral" (motivo `pontos`, sem palavra de saúde), e não o modelo antigo.
 - **Toda LP com o assistente de IA, também na criação (14/12, ADR-019, decisão do Viny):** a página do robô 3 saía só com o catálogo fixo (prévias da Anato e da São Camilo subiram assim). Agora toda página liga o assistente do start (texto e voz), a conferência reprova página sem ele e a etapa `publicar` recusa antes de subir. Ela também registra o contexto no servidor e libera o domínio do cliente. Prévias já publicadas ganham a IA quando a pasta do cliente é remontada (`entregas`) e publicada de novo.

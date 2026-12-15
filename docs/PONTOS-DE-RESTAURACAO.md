@@ -426,3 +426,10 @@
 - **O que entrou:** aba Tutoriais (lista com poster, player com legenda); API `GET /api/tutoriais` e `/api/tutoriais/arquivo/<nome>` depois da trava de sessão, com pedaços (Range); vídeos em `start-cerebro-dados/tutoriais` (fora da pasta pública), enviados por `scripts/publicar_tutoriais.py` (FTP, só o que mudou).
 - **Para voltar:** reverter o commit; os arquivos no servidor ficam inertes.
 - **Estado verificado neste ponto:** API com 166 checagens; `qa_start.py` ok; aba cabe em 375 px.
+
+## PR-043 · 15/12/2026 · Armazém do start no Mac Mini (ADR-021)
+- **Commit:** `8803f3e` · **Tipo:** novo
+- **O que entrou:** histórico, projetos, cópias cifradas, tutoriais, áudios e logs vão para o SSD do Mac Mini a cada 5 minutos, com SHA-256 conferido; os tutoriais saem de lá por endereço assinado. Contas, sessões e chaves ficam só na hospedagem.
+- **Arquivos:** `armazem/`, `start/api/lib/armazem.php`, `cron.php`, `assistente.php`, `index.php`, `build.mjs`, `publicar_start.py`, testes, ADR-021.
+- **Para voltar:** apagar `armazem.json` da pasta de dados (volta a usar só a hospedagem, na hora) ou reverter o commit. Os originais continuam na hospedagem.
+- **Estado verificado neste ponto:** API com 176 checagens, robô 3 com 135, auditoria sem ❌; 95 arquivos enviados e conferidos; vídeo tocando do Mac em 1 a 2 s.
